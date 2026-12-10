@@ -1,0 +1,1398 @@
+<!doctype html><html><head>\n  <meta name="theme-color" content="#202020">\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="apple-touch-icon" href="icons/icon-192.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+@page{size:58mm auto;margin:0}
+@media print{
+  html,body{width:58mm!important;min-width:58mm!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+  body{font-family:Arial,sans-serif!important}
+  body>*{display:none!important}
+  #modal{display:block!important;position:static!important;inset:auto!important;width:58mm!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important}
+  #modal #sheet{display:block!important;position:static!important;width:58mm!important;max-width:58mm!important;min-width:58mm!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:#fff!important;color:#111!important}
+  #modal .foot,#toastBox{display:none!important}
+  #modal .inv{display:block!important;width:54mm!important;max-width:54mm!important;margin:0 auto!important;padding:0!important;color:#111!important;font-family:Arial,sans-serif!important;font-size:7.5pt!important;line-height:1.12!important}
+  #modal .inv .ih{display:block!important;text-align:center!important;border-bottom:1px dashed #555!important;padding:0 0 1mm!important;margin:0 0 1mm!important;break-inside:avoid;page-break-inside:avoid}
+  #modal .inv .ih>div:last-child{text-align:center!important;margin-top:2mm!important}
+  #modal .inv .inv-logo{display:block!important;max-width:30mm!important;max-height:10mm!important;object-fit:contain!important;margin:0 auto 2mm!important}
+  #modal .inv .inv-meta{display:block!important;padding:1mm 0!important;margin:0 0 1mm!important;background:#fff!important;border:0!important;border-bottom:1px dashed #777!important}
+  #modal .inv .inv-meta>div{margin:0 0 1mm!important}
+  #modal .inv .tw{overflow:visible!important;border:0!important;border-radius:0!important}
+  #modal .inv table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+  #modal .inv thead{display:none!important}
+  #modal .inv tbody tr{display:block!important;width:100%!important;padding:.7mm 0!important;border-bottom:1px dotted #888!important;break-inside:avoid;page-break-inside:avoid}
+  #modal .inv td{display:inline-block!important;vertical-align:top!important;padding:.3mm .2mm!important;font-size:7pt!important;color:#111!important;border:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  #modal .inv td:nth-child(1){display:block!important;width:100%!important;font-weight:700!important;padding-bottom:.8mm!important}
+  #modal .inv td:nth-child(2){width:31%!important;text-align:left!important}
+  #modal .inv td:nth-child(3){width:31%!important;text-align:right!important}
+  #modal .inv td:nth-child(4){width:36%!important;text-align:right!important;font-weight:700!important}
+  #modal .inv td:nth-child(2):before{content:"Cant. ";font-weight:400!important;color:#555!important}
+  #modal .inv td:nth-child(3):before{content:"Precio ";font-weight:400!important;color:#555!important}
+  #modal .inv td:nth-child(4):before{content:"Importe ";font-weight:400!important;color:#555!important}
+  #modal .inv .tot{margin-top:1mm!important;padding-top:.5mm!important;break-inside:avoid;page-break-inside:avoid}
+  #modal .inv .tot>div{display:flex!important;justify-content:space-between!important;gap:1mm!important;margin:.5mm 0!important}
+  #modal .inv .tot .big{font-size:9pt!important;border-top:1px solid #222!important;padding-top:1mm!important;margin-top:1mm!important;font-weight:700!important}
+  #modal .inv .inv-thanks{display:none!important}
+}</style></head><body>
+<title>Salsería Gestión</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky top bar with scrollable section tabs; content in a centered 1180px column; sell/buy screens split into scan+catalog (left) and the invoice being built (right). */
+:root{
+  --bg:#f2f1ed; --surface:#ffffff; --surface2:#f8f7f4; --ink:#1e1c1a; --muted:#6a655e; --line:#e2dfd8;
+  --accent:#c4301c; --accent-ink:#ffffff; --accent-soft:#fbe7e3;
+  --ok:#2c7a4b; --ok-soft:#e2f2e8; --warn:#a96a0c; --warn-soft:#fbefd9; --bad:#b42318; --bad-soft:#fde4e1;
+  --shadow:0 1px 2px rgba(30,28,26,.06),0 8px 24px rgba(30,28,26,.08);
+  --f-display:'Bricolage Grotesque','Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141311; --surface:#1e1c1a; --surface2:#262320; --ink:#f1ede8; --muted:#a09a90; --line:#35312d;
+  --accent:#ee5a43; --accent-ink:#1a0805; --accent-soft:#3a1d18;
+  --ok:#5cc189; --ok-soft:#1c3025; --warn:#e5ab4d; --warn-soft:#3a2a12; --bad:#f2786d; --bad-soft:#3a1d1a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141311; --surface:#1e1c1a; --surface2:#262320; --ink:#f1ede8; --muted:#a09a90; --line:#35312d;
+  --accent:#ee5a43; --accent-ink:#1a0805; --accent-soft:#3a1d18;
+  --ok:#5cc189; --ok-soft:#1c3025; --warn:#e5ab4d; --warn-soft:#3a2a12; --bad:#f2786d; --bad-soft:#3a1d1a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px} h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50% 50% 50% 0;background:var(--accent);display:inline-block;transform:rotate(-45deg)}
+nav{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none}
+nav button{background:none;border:0;padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--surface2);color:var(--ink)}
+nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+main{padding-top:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head p{margin:2px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card+.card{margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+.col{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi small{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600}
+.kpi b{display:block;font-family:var(--f-display);font-size:26px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 14px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+.spread{justify-content:space-between}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.scan{border:2px solid var(--accent);background:var(--surface)}
+.scan input{font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:12px}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+.hint code,code{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px;cursor:pointer}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.pick{text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.pick:hover{border-color:var(--accent)}
+.pick b{font-weight:600;font-size:13px}
+.pick span{color:var(--muted);font-size:12px}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.mute{background:var(--surface2);color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--accent-soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 84px 110px 100px 30px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.line.buy{grid-template-columns:minmax(0,1fr) 76px 100px 110px 140px 100px 30px}
+.line .nm{min-width:0}.line .nm b{display:block;font-weight:600}.line .nm span{color:var(--muted);font-size:12px}
+.line .sub{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+.x:hover{color:var(--bad)}
+@media(max-width:700px){.line,.line.buy{grid-template-columns:repeat(3,minmax(0,1fr))}.line .nm{grid-column:1/-1}.line .sub{text-align:left}}
+.tot{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-family:var(--f-display);font-size:26px;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:8px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:150px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.bars i{display:block;width:100%;max-width:46px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.bars small{color:var(--muted);font-size:11px}.bars em{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+.meter{height:6px;background:var(--surface2);border-radius:9px;overflow:hidden;min-width:60px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ok)}.meter.warn i{background:var(--warn)}.meter.bad i{background:var(--bad)}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:var(--surface);padding:7px 14px;cursor:pointer;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.overlay{position:fixed;inset:0;background:rgba(10,8,6,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 12px 24px}
+.sheet{background:var(--surface);border-radius:12px;max-width:640px;width:100%;margin-top:4vh;padding:20px;box-shadow:var(--shadow)}
+.sheet.wide{max-width:820px}
+.sheet h3{margin-bottom:12px}
+.sheet .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.inv{font-variant-numeric:tabular-nums}
+.inv .ih{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.inv .ih b{font-family:var(--f-display);font-size:18px}
+.inv table td,.inv table th{padding:6px 8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;max-width:90vw;box-shadow:var(--shadow)}
+.toast.err{background:var(--bad);color:#fff}
+textarea.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;min-height:150px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.two>*{min-width:0}.two .card+.card{margin-top:0}
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.plain li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:0}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,8px)}}}
+.rolebox{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.rolebtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.rolebtns .btn{padding:14px;font-size:16px}
+.picks.big{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));max-height:62vh;overflow-y:auto;padding:2px}
+.pick .ph{width:100%;aspect-ratio:1/1;border-radius:6px;background:var(--surface2);border:1px solid var(--line);object-fit:cover;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:28px;color:var(--muted);margin-bottom:6px}
+.pick.out{opacity:.55}
+.thumb{width:36px;height:36px;border-radius:6px;object-fit:cover;border:1px solid var(--line);vertical-align:middle;margin-right:8px;background:var(--surface2)}
+.imgbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.imgbox .pv{width:84px;height:84px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;text-align:center}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+nav button{display:inline-flex;align-items:center;gap:7px}
+nav button svg{flex:none}
+.top .wrap{flex-wrap:nowrap}
+.rolebox{margin-left:auto}
+.bnav{display:none}
+@media(max-width:760px){
+  nav#nav{display:none}
+  .top .wrap{gap:10px;padding-block:8px}
+  .brand{min-width:0;font-size:17px}
+  .rolebox .btn{padding:6px 12px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(30,28,26,.06)}
+  .bnav button{flex:1;min-width:0;background:none;border:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;color:var(--muted);font-size:11px;font-weight:500;cursor:pointer}
+  .bnav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+  .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .head h2{font-size:20px}
+}
+.morelist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.morelist button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500}
+.morelist button[aria-current="page"]{border-color:var(--accent);color:var(--accent)}
+.bigform{max-width:640px;display:flex;flex-direction:column;gap:14px;padding:20px}
+.bigform input,.bigform select{font-size:16px;padding:12px}
+.bigform .tabs{display:flex}
+.bigform .tabs button{flex:1;padding:13px 8px;font-size:15px}
+.diff{font-family:var(--f-display);font-size:24px;font-weight:700}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i><span id="brandName">Salsería</span></div>
+  <nav id="nav" aria-label="Secciones">
+    <button data-tab="inicio">Inicio</button><button data-tab="vender">Vender</button><button data-tab="comprar">Comprar</button>
+    <button data-tab="inventario">Inventario</button><button data-tab="productos">Productos</button><button data-tab="facturas">Facturas</button><button data-tab="clientes">Clientes</button><button data-tab="proveedores">Proveedores</button><button data-tab="gastos">Gastos</button><button data-tab="ajustes">Ajustes</button><button data-tab="cierre">Cierre de caja</button>
+  </nav>
+  <div class="rolebox"><span class="pill mute" id="roleTag"></span><button class="btn sm" id="logout">Salir</button></div>
+</div></header>
+
+<main class="wrap">
+
+<section id="v-inicio" hidden>
+  <div id="demoBanner"></div>
+  <div class="head"><div><h2>Resumen del negocio</h2><p id="invPeriodTxt"></p></div>
+    <select id="period" style="width:auto"><option value="0">Hoy</option><option value="7" selected>Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="9999">Todo</option></select></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="card"><h3>Ventas por día</h3><div class="bars" id="bars"></div></div>
+    <div class="card"><div class="row spread"><h3>Para reponer</h3><button class="btn sm" data-act="waLow">Enviar por WhatsApp</button></div><ul class="plain" id="lowList"></ul></div>
+    <div class="card"><h3>Más vendidos</h3><ul class="plain" id="topList"></ul></div>
+    <div class="card"><h3>Compras por pagar</h3><ul class="plain" id="payList"></ul></div>
+  </div>
+</section>
+
+<section id="v-vender" hidden>
+  <div class="head"><div><h2>Factura de venta</h2><p>Escanea los productos o búscalos. El inventario se descuenta al facturar.</p></div></div>
+  <div class="grid2">
+    <div class="col">
+      <div class="card scan"><div class="field"><label for="scanSale">Código de barras</label><input id="scanSale" autocomplete="off" inputmode="numeric" placeholder="Pasa el lector y presiona Enter"></div>
+        <div class="hint">El lector funciona como teclado. Prueba con un código de ejemplo: <code data-demo="scanSale">7701234500011</code></div></div>
+      <div class="card"><div class="field"><label for="qSale">Buscar producto</label><input id="qSale" type="search" placeholder="Escribe el nombre o el código" autocomplete="off"></div><div class="picks big" id="pickSale"></div></div>
+    </div>
+    <div class="col"><div class="card">
+      <div class="fgrid">
+        <div class="field" id="saleCustField"><label for="saleCust">Cliente</label><input id="saleCust" placeholder="Consumidor final"></div>
+        <div class="field" id="saleCredBox" hidden><label for="saleCredCust">Cliente a crédito</label><div class="row" style="flex-wrap:nowrap"><select id="saleCredCust"></select><button class="btn sm" type="button" id="saleCredNew" style="white-space:nowrap">+ Nuevo</button></div><div class="hint" id="saleCredInfo" style="margin-top:2px"></div></div>
+        <div class="field"><label for="salePay">Forma de pago</label><select id="salePay"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Crédito (fiado)</option></select></div>
+      </div>
+      <div class="row" style="margin:12px 0 4px"><button class="btn" type="button" id="saleCustom">+ Agregar producto por peso o precio</button></div>
+      <div class="lines" id="saleLines"></div>
+      <div class="fgrid">
+        <div class="field"><label for="saleDisc">Descuento ($)</label><input id="saleDisc" type="number" min="0" value="0"></div>
+        <div class="field"><label for="saleIva">IVA</label><select id="saleIva"><option value="0">Sin IVA</option><option value="5">5%</option><option value="19">19%</option></select></div>
+        <div class="field"><label for="saleRec">Recibido ($)</label><input id="saleRec" type="number" min="0" placeholder="Opcional"></div>
+      </div>
+      <div class="tot" id="saleTot"></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="saleGo" style="flex:1;padding:12px">Facturar venta</button><button class="btn" id="saleClr">Vaciar</button></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="v-comprar" hidden>
+  <div class="head"><div><h2>Factura de compra</h2><p>Registra lo que compras a tu proveedor. Las cantidades entran al inventario al guardar.</p></div></div>
+  <div class="grid2">
+    <div class="col">
+      <div class="card scan"><div class="field"><label for="scanBuy">Código de barras</label><input id="scanBuy" autocomplete="off" inputmode="numeric" placeholder="Pasa el lector y presiona Enter"></div>
+        <div class="hint">Si el código no existe, te ofrecemos crear el producto al instante. Ejemplo: <code data-demo="scanBuy">7701234600010</code></div></div>
+      <div class="card"><div class="field"><label for="qBuy">Buscar producto o insumo</label><input id="qBuy" placeholder="Nombre o código"></div><div class="picks" id="pickBuy"></div>
+        <div style="margin-top:10px"><button class="btn sm" id="buyNew">+ Crear producto o insumo nuevo</button></div></div>
+    </div>
+    <div class="col"><div class="card">
+      <div class="fgrid">
+        <div class="field"><label for="buySup">Proveedor</label><input id="buySup" list="supList" placeholder="Nombre del proveedor"><select id="buySupSel" hidden></select><datalist id="supList"></datalist></div>
+        <div class="field"><label for="buyInv">N.º factura del proveedor</label><input id="buyInv" placeholder="Ej. FE-20418"></div>
+        <div class="field"><label for="buyDate">Fecha</label><input id="buyDate" type="date"></div>
+      </div>
+      <div class="lines" id="buyLines"></div>
+      <div class="fgrid">
+        <div class="field"><label for="buyIva">IVA</label><select id="buyIva"><option value="0">Sin IVA</option><option value="5">5%</option><option value="19">19%</option></select></div>
+        <div class="field"><label for="buyPaid">Forma de pago</label><select id="buyPaid"><option>Efectivo</option><option>Nequi</option><option>Transferencia</option><option>Mitad efectivo / mitad transferencia</option><option>Por pagar</option></select></div>
+      </div>
+      <div class="tot" id="buyTot"></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="buyGo" style="flex:1;padding:12px">Guardar compra y dar entrada</button><button class="btn" id="buyClr">Vaciar</button></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="v-inventario" hidden>
+  <div class="head"><div><h2>Inventario</h2><p>Cantidades que quedan, valor y vencimientos.</p></div>
+    <div class="row"><button class="btn pri" id="invNew">+ Crear ítem</button></div></div>
+  <div class="kpis" id="invKpis"></div>
+  <div class="card scan" style="margin-bottom:14px"><div class="field"><label for="scanInv">Consultar por código de barras</label><input id="scanInv" autocomplete="off" inputmode="numeric" placeholder="Escanea para ver cuánto queda o crear el ítem"></div></div>
+  <div class="row spread" style="margin-bottom:10px">
+    <input id="qInv" placeholder="Filtrar por nombre o código" style="max-width:300px">
+    <div class="tabs" id="invFilter"><button data-f="all" aria-pressed="true">Todos</button><button data-f="low" aria-pressed="false">Por reponer</button><button data-f="exp" aria-pressed="false">Por vencer</button></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Ítem</th><th>Tipo</th><th class="num">Existencias</th><th>Nivel</th><th class="num">Mínimo</th><th class="num">Costo prom.</th><th class="num">Valor</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody id="invBody"></tbody></table></div>
+</section>
+
+<section id="v-productos" hidden>
+  <div class="head"><div><h2>Catálogo de productos</h2><p>Precios, códigos de barras y mínimos. Los empleados pueden agregar productos y actualizar su precio de venta.</p></div><button class="btn pri" id="prodNew">+ Nuevo producto</button></div>
+  <div class="row" style="margin-bottom:10px"><input id="qProd" placeholder="Buscar" style="max-width:300px"></div>
+  <div class="tw"><table><thead><tr><th>Código</th><th>Nombre</th><th>Tipo</th><th>Unidad</th><th class="num">Precio venta</th><th class="num">Último costo</th><th class="num">Margen</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div>
+</section>
+
+<section id="v-facturas" hidden>
+  <div class="head"><div><h2 id="facTitle">Facturas</h2><p id="facSub">Historial de ventas y compras.</p></div>
+    <div class="tabs" id="facKind"><button data-k="sales" aria-pressed="true">Ventas</button><button data-k="purchases" aria-pressed="false">Compras</button></div></div>
+  <div class="row" style="margin-bottom:10px"><input id="qFac" placeholder="Buscar por número o nombre" style="max-width:300px"></div>
+  <div class="tw"><table><thead id="facHead"></thead><tbody id="facBody"></tbody></table></div>
+</section>
+
+<section id="v-ajustes" hidden>
+  <div class="head"><div><h2>Ajustes</h2><p>Datos del negocio que aparecen en las facturas y copias de seguridad.</p></div></div>
+  <div class="two">
+    <div class="card"><h3>Datos del negocio</h3>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="field"><label for="sBiz">Nombre</label><input id="sBiz"></div>
+        <div class="field"><label for="sNit">NIT</label><input id="sNit"></div>
+        <div class="field"><label for="sAddr">Dirección</label><input id="sAddr"></div>
+        <div class="field"><label for="sTel">Teléfono</label><input id="sTel"></div>
+        <div class="field"><label for="sWa">WhatsApp para avisos</label><input id="sWa" inputmode="tel" placeholder="573105550142"><span class="hint" style="margin:0">Con código de país, sin + ni espacios.</span></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn pri" id="sSave">Guardar</button></div>
+    </div>
+    <div class="card"><h3>Cuentas de acceso</h3>
+      <p style="color:var(--muted)">Crea usuarios con nombre y código de acceso. Elige si cada cuenta será de empleado o administrador.</p>
+      <div id="accountsList" style="margin:12px 0"></div>
+      <button class="btn pri" type="button" id="accountNew">+ Crear cuenta</button>
+    </div>
+    <div class="card"><h3>Factura, impresora y gaveta</h3>
+      <p style="color:var(--muted)">Conecta la impresora POS-58 desde Chrome en el computador. La gaveta debe estar conectada al puerto de cajón de la impresora.</p>
+      <div class="field" style="margin:10px 0"><label for="sLogo">Logo del negocio (aparecerá en la factura)</label><input type="file" id="sLogo" accept="image/*"><div id="logoPreview" style="margin-top:8px"></div><button class="btn sm" type="button" id="logoRemove" style="margin-top:8px">Quitar logo</button></div>
+      <div class="row" style="margin:12px 0;flex-wrap:wrap"><button class="btn pri" type="button" id="drawerConnect">Conectar impresora POS-58</button><button class="btn" type="button" id="drawerTest">Abrir gaveta</button></div>
+      <p class="hint" id="drawerStatus" aria-live="polite">Impresora sin conectar. Pulsa “Conectar impresora POS-58”.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input id="autoPrint" type="checkbox" checked style="width:auto"> Imprimir factura automáticamente al finalizar venta</label>
+      <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input id="autoDrawer" type="checkbox" checked style="width:auto"> Abrir gaveta automáticamente al facturar</label>
+      <button class="btn" type="button" id="printTest">Probar impresión de factura</button>
+      <p class="hint">La conexión directa depende de que Chrome permita acceso USB y de que el controlador de la impresora lo admita. Si no funciona, se abrirá la impresión normal del navegador. Para impresión sin ventana en Windows, configura Chrome con --kiosk-printing y deja POS-58 como impresora predeterminada.</p>
+      <p class="hint">En la impresión del navegador selecciona POS-58, papel 58 mm, márgenes ninguno, escala 100 % y desactiva encabezados y pies de página.</p>
+    </div>
+    <div class="card"><h3>Lector de código de barras</h3>
+      <p style="color:var(--muted)">Cualquier lector USB o Bluetooth en modo teclado funciona. En Vender, Comprar e Inventario hay un campo de escaneo. Si no tienes el campo seleccionado, basta con empezar a escanear y el código se dirige a él.</p>
+      <p style="color:var(--muted);margin-bottom:0">Si un producto no trae código, créalo y usa «Generar código interno» para tener uno propio.</p>
+    </div>
+    <div class="card"><h3>Copia de seguridad</h3>
+      <p style="color:var(--muted)">Los datos se guardan solo en este navegador. Copia el texto y guárdalo en un archivo para respaldarlos.</p>
+      <div class="row"><button class="btn" id="bkShow">Mostrar copia</button><button class="btn" id="bkCopy">Copiar</button><label class="btn" style="cursor:pointer">Cargar archivo<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
+      <textarea class="code" id="bkText" placeholder="Pega aquí una copia para restaurar" style="margin-top:10px"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn danger" id="bkRestore">Restaurar desde el texto</button></div>
+    </div>
+    <div class="card"><h3>Empezar de cero</h3>
+      <p style="color:var(--muted)">Borra los datos de ejemplo (o todo) y deja el sistema vacío para registrar tu inventario real.</p>
+      <button class="btn danger" id="wipe">Borrar todo</button>
+    </div>
+  </div>
+</section>
+
+<section id="v-proveedores" hidden>
+  <div class="head"><div><h2>Proveedores</h2><p>Nombre y teléfono. Los empleados solo ven el nombre.</p></div><button class="btn pri" id="supNew">+ Nuevo proveedor</button></div>
+  <div class="row" style="margin-bottom:10px"><input id="qSup" type="search" placeholder="Buscar por nombre o teléfono" style="max-width:300px"></div>
+  <div class="tw"><table><thead><tr><th>Proveedor</th><th>Teléfono</th><th class="num">Compras</th><th class="num">Por pagar</th><th></th></tr></thead><tbody id="supBody"></tbody></table></div>
+</section>
+
+<section id="v-gastos" hidden>
+  <div class="head"><div><h2>Gastos</h2><p>Gastos del negocio y compras a proveedores.</p></div><button class="btn pri" id="expNew">+ Registrar gasto</button></div>
+  <div class="card bigform" id="expInline" hidden>
+    <h3 style="font-size:20px">Registrar gasto</h3>
+    <div class="tabs" id="eiKind"><button data-k="gasto" aria-pressed="true">Gasto del negocio</button><button data-k="proveedor" aria-pressed="false">Proveedor</button></div>
+    <div class="field" id="eiNameBox"><label for="eiName">¿En qué se gastó?</label><input id="eiName" placeholder="Ej. Gas, transporte, arriendo"></div>
+    <div class="field" id="eiSupBox" hidden><label for="eiSup">Proveedor</label><select id="eiSup"></select></div>
+    <div class="field" id="eiQtyBox" hidden><label for="eiQty">Cantidad que llegó</label><input id="eiQty" placeholder="Ej. 20 kg, 5 cajas"></div>
+    <div class="field"><label for="eiTotal">Total a pagar ($)</label><input id="eiTotal" type="number" min="0" inputmode="numeric"></div>
+    <div class="field"><label for="eiPay">Forma de pago</label><select id="eiPay"></select><div class="hint" id="eiHalf" style="margin-top:2px"></div></div>
+    <div class="field"><label for="eiNote">Nota</label><input id="eiNote" placeholder="Opcional"></div>
+    <button class="btn pri" id="eiSave" style="padding:15px;font-size:16px;width:100%">Guardar</button>
+  </div>
+  <div id="expList"><div class="kpis" id="expKpis"></div>
+  <div class="row spread" style="margin-bottom:10px"><input id="qExp" type="search" placeholder="Buscar" style="max-width:300px"><div class="tabs" id="expFilter"><button data-f="all" aria-pressed="true">Todos</button><button data-f="gasto" aria-pressed="false">Gastos</button><button data-f="proveedor" aria-pressed="false">Proveedores</button></div></div>
+  <div class="tw"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Cant.</th><th class="num">Total</th><th>Pago</th><th></th></tr></thead><tbody id="expBody"></tbody></table></div></div>
+</section>
+
+<section id="v-clientes" hidden>
+  <div class="head"><div><h2>Clientes a crédito</h2><p>Consulta saldos, revisa movimientos y comparte el estado de cuenta con el cliente.</p></div><button class="btn pri" id="custNew">+ Nuevo cliente</button></div>
+  <div class="kpis" id="custKpis"></div>
+  <div class="row" style="margin-bottom:10px"><input id="qCust" type="search" placeholder="Buscar por nombre o teléfono" style="max-width:300px"></div>
+  <div class="tw"><table><thead><tr><th>Cliente</th><th>Teléfono</th><th class="num">Fiado</th><th class="num">Abonado</th><th class="num">Debe</th><th></th></tr></thead><tbody id="custBody"></tbody></table></div>
+</section>
+
+<section id="v-cierre" hidden>
+  <div class="head"><div><h2>Cierre de caja</h2><p id="cierrePeriodo"></p></div></div>
+  <div class="kpis" id="cierreKpis"></div>
+  <div class="two">
+    <div class="card"><h3>Ventas por forma de pago</h3><ul class="plain" id="cierrePay" style="margin-top:8px"></ul></div>
+    <div class="card"><h3>Conteo del efectivo</h3>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="field"><label for="cBase">Base inicial en caja ($)</label><input id="cBase" type="number" min="0" value="0"></div>
+        <div class="field"><label for="cCount">Efectivo contado ($)</label><input id="cCount" type="number" min="0" placeholder="Cuenta el dinero"></div>
+      </div>
+      <div class="tot" id="cierreTot"></div>
+      <div class="field" style="margin-top:12px"><label for="cNote">Observaciones</label><input id="cNote" placeholder="Opcional"></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="cierreGo" style="flex:1;padding:12px">Cerrar caja</button></div>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 10px">Ventas de este cierre</h3>
+  <div class="tw"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Pago</th><th class="num">Total</th></tr></thead><tbody id="cierreSales"></tbody></table></div>
+  <h3 style="margin:22px 0 10px" id="cierreHistT">Cierres anteriores</h3>
+  <div class="tw"><table><thead><tr><th>Fecha</th><th>Cerró</th><th class="num">Ventas</th><th class="num">Efectivo esperado</th><th class="num">Contado</th><th class="num">Diferencia</th><th>Obs.</th><th>Copia</th></tr></thead><tbody id="cierreHist"></tbody></table></div>
+</section>
+
+</main>
+
+<div class="overlay" id="login" hidden style="z-index:70;background:var(--bg)"><div class="sheet" style="max-width:400px;text-align:center">
+  <h3 id="loginBrand">Salsería</h3><p style="color:var(--muted);margin:6px 0 14px">Inicia sesión con tu nombre y código.</p>
+  <div class="field" style="text-align:left"><label for="userNameIn">Nombre de usuario</label><input id="userNameIn" autocomplete="username" placeholder="Escribe tu nombre"></div>
+  <div class="field" style="text-align:left;margin-top:10px"><label for="userCodeIn">Código de acceso</label><input id="userCodeIn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Escribe tu código"></div>
+  <div id="loginErr" style="color:var(--bad);font-size:12px;margin-top:8px" hidden>Nombre o código incorrecto.</div>
+  <button class="btn pri" id="loginGo" style="width:100%;margin-top:14px">Iniciar sesión</button>
+</div></div>
+
+<div class="overlay" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div class="bnav" id="bnav" role="navigation" aria-label="Secciones"></div>
+<div id="toastBox"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='salsasGestionV1';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var COP=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});
+var money=function(n){return COP.format(Math.round(n||0))};
+var qf=function(n){return (Math.round((n||0)*100)/100).toLocaleString('es-CO',{maximumFractionDigits:2})};
+var p2=function(n){return String(n).padStart(2,'0')};
+var dkey=function(d){d=new Date(d);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+var fdate=function(d){return new Date(d).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'})};
+var fdt=function(d){return new Date(d).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+var daysTo=function(e){return Math.ceil((new Date(e+'T00:00:00')-Date.now())/864e5)};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+var DAY=864e5;
+var CATS=['Producto terminado','Materia prima','Envase y empaque','Otro'];
+var UNITS=['unid','kg','g','L','ml','galón'];
+
+var db;
+function migrate(d){
+  d.expenses=d.expenses||[];d.suppliers=(d.suppliers||[]).map(function(x){return typeof x==='string'?{id:'v'+uid(),name:x,tel:''}:x});d.closures=d.closures||[];d.customers=d.customers||[];d.payments=d.payments||[];
+  d.accounts=Array.isArray(d.accounts)?d.accounts:[];
+  if(!d.accounts.length){d.accounts.push({id:'uadmin',name:'Administrador',code:String((d.settings&&d.settings.pin)||'1234'),role:'admin',active:true});}
+  d.accounts=d.accounts.map(function(a){a.active=a.active!==false;return a});
+  (d.sales||[]).forEach(function(x){if(x.pay==='Crédito (fiado)'&&!x.custId&&x.cust){var c=d.customers.filter(function(k){return k.name===x.cust})[0];if(!c){c={id:'k'+uid(),name:x.cust,tel:''};d.customers.push(c)}x.custId=c.id}});
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.products)return migrate(d)}}catch(e){}return null}
+
+/* ---------- seed (example data) ---------- */
+function seed(){
+  var now=Date.now();
+  var P=[
+   ['Salsa de ají picante 250 ml','7701234500011','Producto terminado','unid',9500,4200,24,60,150],
+   ['Salsa BBQ ahumada 500 ml','7701234500028','Producto terminado','unid',16500,7600,20,14,150],
+   ['Salsa de ajo cremosa 250 ml','7701234500035','Producto terminado','unid',10500,4600,20,31,150],
+   ['Salsa rosada 1 L','7701234500042','Producto terminado','unid',19000,8800,12,9,12],
+   ['Chimichurri 250 ml','7701234500059','Producto terminado','unid',11500,5100,15,22,150],
+   ['Salsa de tomate galón 3,8 L','7701234500066','Producto terminado','unid',38000,17500,6,10,150],
+   ['Ají habanero fresco','7701234600010','Materia prima','kg',0,9800,10,6,null],
+   ['Tomate chonto','7701234600027','Materia prima','kg',0,3200,40,85,null],
+   ['Vinagre blanco','7701234600034','Materia prima','L',0,2800,20,40,null],
+   ['Azúcar','7701234600041','Materia prima','kg',0,3600,15,25,null],
+   ['Frasco de vidrio 250 ml','7701234700017','Envase y empaque','unid',0,1300,200,410,null],
+   ['Etiqueta adhesiva 250 ml','7701234700024','Envase y empaque','unid',0,180,300,520,null]];
+  db={products:[],sales:[],purchases:[],moves:[],suppliers:['Agroinsumos del Valle','Vidrios y Envases S.A.'],
+    settings:{biz:'Salsas La Brasa',nit:'900.123.456-7',addr:'Cra 15 # 82-10, Bogotá',tel:'310 555 0142'},accounts:[{id:'uadmin',name:'Administrador',code:'1234',role:'admin',active:true}],seq:{fv:1,fc:1},demo:true,closures:[]};
+  P.forEach(function(r,i){db.products.push({id:'p'+(i+1),name:r[0],code:r[1],cat:r[2],unit:r[3],price:r[4],cost:r[5],min:r[6],_init:r[7],_exp:r[8]})});
+  var sold={};
+  var S=[[6,0,[[0,6],[2,3]],'Efectivo','Tienda Doña Rosa'],[6,1,[[1,4],[4,2]],'Transferencia','Restaurante El Fogón'],[5,0,[[0,8],[5,1]],'Efectivo',''],
+    [4,1,[[2,5],[3,1]],'Tarjeta',''],[4,0,[[4,4],[0,5]],'Transferencia','Tienda Doña Rosa'],[3,1,[[1,3],[0,4]],'Efectivo',''],
+    [2,0,[[3,2],[2,4]],'Crédito (fiado)','Restaurante El Fogón'],[2,1,[[0,7],[1,2]],'Efectivo',''],[1,0,[[4,3],[5,1],[0,3]],'Transferencia','Asados Don Pepe'],[0,0,[[0,4],[2,2]],'Efectivo','']];
+  S.forEach(function(s){
+    var date=new Date(now-s[0]*DAY);date.setHours(s[1]?16:10,20,0,0);
+    var items=s[2].map(function(l){var p=db.products[l[0]];sold[p.id]=(sold[p.id]||0)+l[1];return {pid:p.id,name:p.name,code:p.code,unit:p.unit,qty:l[1],price:p.price,cost:p.cost}});
+    var sub=items.reduce(function(a,i){return a+i.qty*i.price},0);
+    var id='s'+uid();var num='FV-'+String(db.seq.fv++).padStart(4,'0');
+    db.sales.push({id:id,num:num,date:date.toISOString(),cust:s[4],pay:s[3],items:items,subtotal:sub,disc:0,ivaPct:0,iva:0,total:sub,rec:0,status:'ok'});
+    items.forEach(function(it){db.moves.push({id:uid(),date:date.toISOString(),pid:it.pid,qty:-it.qty,type:'venta',ref:id})});
+  });
+  var d0=new Date(now-14*DAY).toISOString();
+  db.products.forEach(function(p){
+    var init=p._init,exp=p._exp;delete p._init;delete p._exp;
+    if(p.cat==='Producto terminado'){
+      var q=init+(sold[p.id]||0);
+      if(p.id==='p4'){db.moves.push({id:uid(),date:d0,pid:p.id,qty:q,type:'inicial',ref:'',cost:p.cost,lot:'L-2406',exp:dkey(now+12*DAY)})}
+      else db.moves.push({id:uid(),date:d0,pid:p.id,qty:q,type:'inicial',ref:'',cost:p.cost,lot:'L-2410',exp:dkey(now+exp*DAY)});
+    }
+  });
+  var inits={p7:6,p8:85,p9:40,p10:25,p11:210,p12:520};
+  var pi=db.products.filter(function(p){return p.cat!=='Producto terminado'}).map(function(p){return {pid:p.id,name:p.name,code:p.code,unit:p.unit,qty:inits[p.id],cost:p.cost,lot:'',exp:''}});
+  var sub=pi.reduce(function(a,i){return a+i.qty*i.cost},0);
+  var pid='c'+uid(),dd=new Date(now-10*DAY).toISOString();
+  db.purchases.push({id:pid,num:'FC-0001',date:dd,sup:'Agroinsumos del Valle',supInv:'FE-20418',items:pi,subtotal:sub,ivaPct:0,iva:0,total:sub,paid:true,status:'ok'});
+  db.seq.fc=2;
+  pi.forEach(function(it){db.moves.push({id:uid(),date:dd,pid:it.pid,qty:it.qty,type:'compra',ref:pid,cost:it.cost,lot:'',exp:''})});
+  var pi2=[{pid:'p11',name:'Frasco de vidrio 250 ml',code:'7701234700017',unit:'unid',qty:200,cost:1300,lot:'',exp:''}];
+  var pid2='c'+uid(),dd2=new Date(now-2*DAY).toISOString();
+  db.purchases.push({id:pid2,num:'FC-0002',date:dd2,sup:'Vidrios y Envases S.A.',supInv:'VE-9931',items:pi2,subtotal:260000,ivaPct:19,iva:49400,total:309400,paid:false,status:'ok'});
+  db.seq.fc=3;
+  db.moves.push({id:uid(),date:dd2,pid:'p11',qty:200,type:'compra',ref:pid2,cost:1300,lot:'',exp:''});
+}
+
+/* ---------- inventory math ---------- */
+function stockMap(){var m={};db.moves.forEach(function(x){m[x.pid]=(m[x.pid]||0)+x.qty});return m}
+function stockOf(pid){return stockMap()[pid]||0}
+function avgCost(p){var q=0,v=0;db.moves.forEach(function(m){if(m.pid===p.id&&m.qty>0&&m.cost!=null){q+=m.qty;v+=m.qty*m.cost}});return q?v/q:p.cost||0}
+function lotsOf(pid){
+  var ins=db.moves.filter(function(m){return m.pid===pid&&m.qty>0}).sort(function(a,b){return (a.exp||'9999').localeCompare(b.exp||'9999')||a.date.localeCompare(b.date)}).map(function(m){return {lot:m.lot,exp:m.exp,rem:m.qty}});
+  var out=db.moves.reduce(function(a,m){return m.pid===pid&&m.qty<0?a-m.qty:a},0);
+  for(var i=0;i<ins.length&&out>0;i++){var t=Math.min(ins[i].rem,out);ins[i].rem-=t;out-=t}
+  return ins.filter(function(l){return l.rem>0.0001});
+}
+function nextExp(pid){var l=lotsOf(pid).filter(function(x){return x.exp})[0];return l?l.exp:''}
+function statusOf(p,stock){
+  if(stock<=0)return {k:'bad',t:'Agotado'};
+  if(p.min&&stock<=p.min)return {k:'warn',t:'Reponer'};
+  var e=nextExp(p.id);if(e&&daysTo(e)<=30)return {k:'warn',t:daysTo(e)<0?'Vencido':'Por vencer'};
+  return {k:'ok',t:'Bien'};
+}
+function byCode(c){return db.products.filter(function(p){return p.code===c})[0]}
+function byId(id){return db.products.filter(function(p){return p.id===id})[0]}
+function addMove(o){o.id=uid();o.date=o.date||new Date().toISOString();db.moves.push(o)}
+
+/* ---------- ui helpers ---------- */
+var toastT;
+function toast(m,err){var b=$('#toastBox');b.innerHTML='<div class="toast'+(err?' err':'')+'" role="status">'+esc(m)+'</div>';clearTimeout(toastT);toastT=setTimeout(function(){b.innerHTML=''},2800)}
+function modal(html,wide){$('#sheet').className='sheet'+(wide?' wide':'');$('#sheet').innerHTML=html;$('#modal').hidden=false;var f=$('#sheet input,#sheet select');if(f&&!matchMedia('(pointer:coarse)').matches)f.focus()}
+function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML=''}
+function askConfirm(msg,yes,label){modal('<h3>Confirmar</h3><p>'+esc(msg)+'</p><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="yes">'+esc(label||'Confirmar')+'</button></div>');$('#yes').onclick=function(){closeModal();yes()}}
+function copyText(t){
+  var fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copiado')}catch(e){toast('Selecciona y copia el texto manualmente',true)}a.remove()};
+  try{navigator.clipboard.writeText(t).then(function(){toast('Copiado')},fb)}catch(e){fb()}
+}
+function opts(arr,sel){return arr.map(function(a){return '<option'+(a===sel?' selected':'')+'>'+esc(a)+'</option>'}).join('')}
+
+/* ---------- routing ---------- */
+var TABS=['inicio','vender','comprar','inventario','productos','facturas','ajustes','cierre','clientes','gastos','proveedores'];
+var ALLOWED={admin:['inicio','vender','comprar','inventario','productos','facturas','clientes','proveedores','gastos','ajustes','cierre'],emp:['vender','inventario','productos','facturas','clientes','gastos','cierre']};
+var ROLE=null;
+var cur='inicio';
+function go(t){
+  var al=ALLOWED[ROLE];if(!al)return;
+  if(TABS.indexOf(t)<0||al.indexOf(t)<0)t=al[0];cur=t;
+  TABS.forEach(function(x){$('#v-'+x).hidden=x!==t});
+  $$('#nav button').forEach(function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  markB();
+  if(location.hash!=='#'+t){try{history.replaceState(null,'','#'+t)}catch(e){}}
+  render();
+  var s={vender:'#scanSale',comprar:'#scanBuy',inventario:'#scanInv'}[t];
+  if(s&&!matchMedia('(pointer:coarse)').matches)$(s).focus();
+}
+function render(){({inicio:rInicio,vender:rVender,comprar:rComprar,inventario:rInv,productos:rProd,facturas:rFac,ajustes:rAjustes,cierre:rCierre,clientes:rClientes,gastos:rGastos,proveedores:rProveedores})[cur]();$('#brandName').textContent=db.settings.biz||'Salsería';document.title=(db.settings.biz||'Salsería')+' · Gestión'}
+
+/* ---------- barcode scan ---------- */
+function handleScan(raw,onFound){
+  var code=String(raw||'').trim();if(!code)return;
+  var p=byCode(code);
+  if(p)return onFound(p);
+  if(ROLE!=='admin'&&ROLE!=='emp')return toast('No tienes permiso para crear productos.',true);
+  modal('<h3>Código no registrado</h3><p>El código <b class="mono" style="color:var(--ink)">'+esc(code)+'</b> no está en tu catálogo.</p><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="mk">Crear producto con este código</button></div>');
+  $('#mk').onclick=function(){productForm(null,{code:code},function(np){if(onFound)onFound(np)})};
+}
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||!$('#modal').hidden)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  var s={vender:'#scanSale',comprar:'#scanBuy',inventario:'#scanInv'}[cur];if(s)$(s).focus();
+});
+function bindScan(id,fn){$(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var v=this.value;this.value='';handleScan(v,fn)}})}
+
+/* ---------- product form ---------- */
+function nextInternal(){var n=db.products.length+1,c;do{c='SAL-'+String(n++).padStart(5,'0')}while(byCode(c));return c}
+function productForm(p,pre,after){
+  var isNew=!p;
+  // En la cuenta de empleado, la edición de productos existentes se limita al precio de venta.
+  if(!isNew&&ROLE==='emp'){
+    modal('<h3>Actualizar precio de venta</h3><p><b>'+esc(p.name)+'</b></p><div class="field"><label for="empProdPrice">Nuevo precio ($)</label><input id="empProdPrice" type="number" min="0" step="1" value="'+(Number(p.price)||0)+'"></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="empPriceSave">Guardar precio</button></div>');
+    $('#empPriceSave').onclick=function(){var v=Number($('#empProdPrice').value);if(!Number.isFinite(v)||v<0)return toast('Ingresa un precio válido',true);p.price=Math.round(v);save();closeModal();toast('Precio de '+p.name+' actualizado');render()};
+    return;
+  }
+  p=p||{name:'',code:(pre&&pre.code)||'',cat:'Producto terminado',unit:'unid',price:0,cost:0,min:0};
+  modal('<h3>'+(isNew?'Crear producto o insumo':'Editar producto')+'</h3>'+
+   '<div class="fgrid">'+
+   '<div class="field" style="grid-column:1/-1"><label for="pfName">Nombre</label><input id="pfName" value="'+esc(p.name)+'" placeholder="Ej. Salsa de ají 250 ml"></div>'+
+   '<div class="field"><label for="pfCode">Código de barras</label><input id="pfCode" value="'+esc(p.code)+'"><button class="btn sm" type="button" id="pfGen" style="margin-top:4px">Generar código interno</button></div>'+
+   '<div class="field" style="grid-column:1/-1"><label>Imagen del producto</label><div class="imgbox"><div class="pv" id="pfPv"></div><div class="row"><label class="btn sm" style="cursor:pointer">Elegir imagen<input type="file" id="pfImg" accept="image/*" hidden></label><button class="btn sm danger" type="button" id="pfImgDel">Quitar</button></div></div></div>'+
+   '<div class="field"><label for="pfCat">Tipo</label><select id="pfCat">'+opts(CATS,p.cat)+'</select></div>'+
+   '<div class="field"><label for="pfUnit">Unidad</label><select id="pfUnit">'+opts(UNITS,p.unit)+'</select></div>'+
+   '<div class="field"><label for="pfPrice">Precio de venta ($)</label><input id="pfPrice" type="number" min="0" value="'+p.price+'"></div>'+
+   '<div class="field"><label for="pfCost">Costo ($)</label><input id="pfCost" type="number" min="0" value="'+(p.cost||0)+'"></div>'+
+   '<div class="field"><label for="pfMin">Existencia mínima</label><input id="pfMin" type="number" min="0" value="'+(p.min||0)+'"></div>'+
+   (isNew?'<div class="field"><label for="pfQty">Existencia inicial</label><input id="pfQty" type="number" min="0" step="any" value="0"></div><div class="field"><label for="pfLot">Lote</label><input id="pfLot" placeholder="Opcional"></div><div class="field"><label for="pfExp">Vencimiento</label><input id="pfExp" type="date"></div>':'')+
+   '</div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="pfSave">Guardar</button></div>');
+  var img=p.img||'';
+  function pv(){$('#pfPv').innerHTML=img?'<img src="'+esc(img)+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px" alt="">':'Sin imagen';$('#pfImgDel').hidden=!img}
+  pv();
+  $('#pfImgDel').onclick=function(){img='';pv()};
+  $('#pfImg').onchange=function(){
+    var f=this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){var im=new Image();im.onload=function(){
+      var m=320,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      img=c.toDataURL('image/jpeg',.75);pv();
+    };im.onerror=function(){toast('No se pudo leer la imagen',true)};im.src=r.result};
+    r.readAsDataURL(f);
+  };
+  $('#pfGen').onclick=function(){$('#pfCode').value=nextInternal()};
+  $('#pfSave').onclick=function(){
+    var name=$('#pfName').value.trim(),code=$('#pfCode').value.trim();
+    if(!name)return toast('Escribe el nombre',true);
+    if(!code)code=nextInternal();
+    var dup=byCode(code);if(dup&&dup!==p)return toast('Ese código ya pertenece a «'+dup.name+'»',true);
+    var o={name:name,code:code,cat:$('#pfCat').value,unit:$('#pfUnit').value,price:+$('#pfPrice').value||0,cost:+$('#pfCost').value||0,min:+$('#pfMin').value||0,img:img};
+    if(isNew){o.id='p'+uid();db.products.push(o);var q=+$('#pfQty').value||0;
+      if(q>0)addMove({pid:o.id,qty:q,type:'inicial',ref:'',cost:o.cost,lot:$('#pfLot').value.trim(),exp:$('#pfExp').value});
+      p=o}
+    else Object.assign(p,o);
+    save();closeModal();toast(isNew?'Producto creado':'Cambios guardados');render();if(after)after(p);
+  };
+}
+
+/* ---------- SALE ---------- */
+var sale={cart:[]};
+function finished(){return db.products.filter(function(p){return p.cat==='Producto terminado'})}
+function pickHtml(list,q,mode){
+  q=(q||'').toLowerCase();var sm=stockMap();
+  var r=list.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0||p.code.indexOf(q)>=0});
+  if(mode!=='Sale')r=r.slice(0,12);
+  if(!r.length)return '<div class="empty" style="grid-column:1/-1">Sin resultados</div>';
+  return r.map(function(p){var s=sm[p.id]||0;var im=p.img?'<img class="ph" src="'+esc(p.img)+'" alt="">':'<div class="ph">'+esc((p.name||'?').charAt(0).toUpperCase())+'</div>';return '<button class="pick'+(mode==='Sale'&&s<=0?' out':'')+'" data-act="pick'+mode+'" data-id="'+p.id+'">'+im+'<b>'+esc(p.name)+'</b><span>'+(mode==='Sale'?money(p.price)+' · ':'')+(s<=0?'Agotado':qf(s)+' '+esc(p.unit)+' en stock')+'</span></button>'}).join('');
+}
+function addSale(p,q){
+  q=q||1;var ex=sale.cart.filter(function(l){return l.pid===p.id&&!l.custom})[0],s=stockOf(p.id),have=(ex?ex.qty:0)+q;
+  if(p.cat!=='Producto terminado')return toast('«'+p.name+'» es un insumo, no se vende',true);
+  if(have>s+1e-9)return toast('Solo quedan '+qf(s)+' '+p.unit+' de '+p.name,true);
+  if(ex)ex.qty=have;else sale.cart.push({pid:p.id,qty:q,price:p.price,unit:p.unit});
+  rSaleLines();
+}
+function customSaleForm(){
+  modal('<h3>Venta sin producto registrado</h3><p class="hint">Úsalo para salchicha, manguera u otros productos que cobras por peso o por un valor directo. No modifica el inventario.</p><div class="fgrid">'+
+    '<div class="field" style="grid-column:1/-1"><label for="csName">Nombre del producto</label><input id="csName" placeholder="Ej. Salchicha, manguera, queso"></div>'+
+    '<div class="field" style="grid-column:1/-1"><label for="csMode">Forma de cobro</label><select id="csMode"><option value="amount">Cobrar un precio total</option><option value="weight">Por peso o cantidad</option></select></div>'+
+    '<div class="field" id="csQtyBox" hidden><label for="csQty">Cantidad / peso</label><input id="csQty" type="number" min="0.001" step="any" value="1" placeholder="Ej. 10"></div>'+
+    '<div class="field" id="csUnitBox" hidden><label for="csUnit">Unidad</label><select id="csUnit"><option>lb</option><option>kg</option><option>g</option><option>unid</option><option>L</option></select></div>'+
+    '<div class="field" style="grid-column:1/-1"><label for="csPrice" id="csPriceLabel">Precio total ($)</label><input id="csPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 10000"></div>'+
+    '<div class="field" id="csPreview" style="grid-column:1/-1;color:var(--muted)"></div></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="csAdd">Agregar a la factura</button></div>');
+  function upd(){var w=$('#csMode').value==='weight';$('#csQtyBox').hidden=!w;$('#csUnitBox').hidden=!w;$('#csPriceLabel').textContent=w?'Precio total por esta cantidad ($)':'Precio total ($)';var q=+$('#csQty').value||0,pr=+$('#csPrice').value||0;$('#csPreview').textContent=w&&q&&pr?'Valor por unidad: '+money(pr/q)+' · Total: '+money(pr):''}
+  $('#csMode').onchange=upd;$('#csQty').oninput=upd;$('#csPrice').oninput=upd;upd();
+  $('#csAdd').onclick=function(){var name=$('#csName').value.trim(),w=$('#csMode').value==='weight',q=w?(+$('#csQty').value||0):1,price=+$('#csPrice').value||0,unit=w?$('#csUnit').value:'total';if(!name)return toast('Escribe el nombre del producto',true);if(!(q>0)||!(price>0))return toast('Revisa la cantidad y el precio',true);sale.cart.push({custom:true,name:name,qty:q,unit:unit,price:w?price/q:price,cost:0});closeModal();rSaleLines();toast('Producto agregado a la factura')};
+}
+function saleCalc(){
+  var sub=sale.cart.reduce(function(a,l){return a+l.qty*l.price},0),disc=Math.min(+$('#saleDisc').value||0,sub),base=sub-disc,iva=base*(+$('#saleIva').value)/100;
+  return {sub:sub,disc:disc,iva:iva,total:base+iva};
+}
+function rSaleLines(){
+  var el=$('#saleLines');
+  if(!sale.cart.length)el.innerHTML='<div class="empty">La factura está vacía. Escanea un producto para empezar.</div>';
+  else el.innerHTML=sale.cart.map(function(l,i){var p=l.custom?null:byId(l.pid),nm=l.custom?l.name:p.name,unit=l.unit||(p&&p.unit)||'unid',stock=p?qf(stockOf(p.id))+' '+esc(unit)+' disponibles':(l.custom?'Venta libre · no descuenta inventario':qf(stockOf(p.id))+' '+esc(unit)+' disponibles');return '<div class="line"><div class="nm"><b>'+esc(nm)+(l.custom?' <span class="pill mute">Libre</span>':'')+'</b><span>'+stock+'</span></div>'+
+    '<input type="number" min="0" step="any" value="'+l.qty+'" data-sl="'+i+'" data-f="qty" aria-label="Cantidad o peso">'+
+    '<input type="number" min="0" value="'+l.price+'" data-sl="'+i+'" data-f="price" aria-label="Precio por unidad">'+
+    '<div class="sub" data-ss="'+i+'">'+money(l.qty*l.price)+'</div><button class="x" data-act="saleDel" data-i="'+i+'" aria-label="Quitar">×</button></div>'}).join('');
+  rSaleTot();
+}
+function rSaleTot(){
+  var c=saleCalc(),rec=+$('#saleRec').value||0;
+  $('#saleTot').innerHTML='<div><span>Subtotal</span><span>'+money(c.sub)+'</span></div>'+(c.disc?'<div><span>Descuento</span><span>−'+money(c.disc)+'</span></div>':'')+(c.iva?'<div><span>IVA</span><span>'+money(c.iva)+'</span></div>':'')+'<div class="big"><span>Total</span><span>'+money(c.total)+'</span></div>'+(rec>0&&$('#salePay').value==='Efectivo'?'<div><span>Devuelta</span><span>'+money(Math.max(0,rec-c.total))+'</span></div>':'');
+}
+function credOn(){return $('#salePay').value==='Crédito (fiado)'}
+function custById(id){return db.customers.filter(function(c){return c.id===id})[0]}
+function custBal(id){
+  var sl=db.sales.filter(function(x){return x.custId===id&&x.pay==='Crédito (fiado)'&&x.status!=='anulada'}),
+      owed=sl.reduce(function(a,x){return a+x.total},0),
+      pa=db.payments.filter(function(x){return x.custId===id}),
+      paid=pa.reduce(function(a,x){return a+x.amount},0);
+  return {sl:sl,pa:pa,owed:owed,paid:paid,debt:owed-paid};
+}
+function rCredInfo(){var id=$('#saleCredCust').value,c=custById(id);$('#saleCredInfo').innerHTML=c?'Debe actualmente: <b>'+money(custBal(id).debt)+'</b>':'Elige a quién se le fía esta venta.'}
+function rCred(){
+  var on=credOn();$('#saleCustField').hidden=on;$('#saleCredBox').hidden=!on;if(!on)return;
+  var sel=$('#saleCredCust'),v=sel.value;
+  sel.innerHTML='<option value="">Elige un cliente…</option>'+db.customers.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+(c.tel?' · '+esc(c.tel):'')+'</option>'}).join('');
+  sel.value=v||'';rCredInfo();
+}
+function customerForm(c,after){if(ROLE!=='admin')return toast('Solo un administrador puede crear o editar clientes.',true);
+  var isNew=!c;c=c||{name:'',tel:''};
+  modal('<h3>'+(isNew?'Nuevo cliente a crédito':'Editar cliente')+'</h3><div class="fgrid"><div class="field" style="grid-column:1/-1"><label for="cfName">Nombre</label><input id="cfName" value="'+esc(c.name)+'" placeholder="Ej. Tienda Doña Rosa"></div><div class="field" style="grid-column:1/-1"><label for="cfTel">Teléfono</label><input id="cfTel" type="tel" inputmode="tel" value="'+esc(c.tel)+'" placeholder="3105550142"></div></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="cfSave">Guardar</button></div>');
+  $('#cfSave').onclick=function(){
+    var n=$('#cfName').value.trim(),t=$('#cfTel').value.trim();
+    if(!n)return toast('Escribe el nombre',true);
+    var dup=db.customers.filter(function(k){return k!==c&&k.name.toLowerCase()===n.toLowerCase()})[0];
+    if(dup)return toast('Ya existe un cliente con ese nombre',true);
+    if(isNew){c={id:'k'+uid(),name:n,tel:t};db.customers.push(c)}else{c.name=n;c.tel=t;db.sales.forEach(function(x){if(x.custId===c.id)x.cust=n})}
+    save();closeModal();toast(isNew?'Cliente guardado':'Cambios guardados');render();if(after)after(c);
+  };
+}
+function rVender(){rCred();$('#pickSale').innerHTML=pickHtml(finished(),$('#qSale').value,'Sale');rSaleLines()}
+function finishSale(){
+  if(!sale.cart.length)return toast('Agrega productos a la factura',true);
+  var sm=stockMap();
+  for(var i=0;i<sale.cart.length;i++){var l=sale.cart[i];if(!(l.qty>0)||!(l.price>0))return toast('Revisa las cantidades y precios',true);if(!l.custom&&l.qty>(sm[l.pid]||0)+1e-9)return toast('No hay existencias suficientes de '+byId(l.pid).name,true)}
+  var cu=null;if(credOn()){cu=custById($('#saleCredCust').value);if(!cu)return toast('Elige a qué cliente va el crédito',true)}
+  var c=saleCalc(),id='s'+uid(),num='FV-'+String(db.seq.fv++).padStart(4,'0'),now=new Date().toISOString();
+  var items=sale.cart.map(function(l){var p=l.custom?null:byId(l.pid);return {pid:p?p.id:null,name:l.custom?l.name:p.name,code:p?p.code:'',unit:l.unit||(p&&p.unit)||'unid',qty:l.qty,price:l.price,cost:p?avgCost(p):0,custom:!!l.custom}});
+  var s={id:id,num:num,date:now,cust:cu?cu.name:$('#saleCust').value.trim(),custId:cu?cu.id:'',pay:$('#salePay').value,items:items,subtotal:c.sub,disc:c.disc,ivaPct:+$('#saleIva').value,iva:c.iva,total:c.total,rec:+$('#saleRec').value||0,status:'ok'};
+  db.sales.push(s);items.forEach(function(it){if(it.pid)addMove({pid:it.pid,qty:-it.qty,type:'venta',ref:id,date:now})});
+  save();sale.cart=[];$('#saleCust').value='';$('#saleCredCust').value='';$('#saleDisc').value=0;$('#saleRec').value='';
+  rVender();
+  printSaleAndOpenDrawer(s);
+}
+
+/* ---------- PURCHASE ---------- */
+var buy={cart:[]};
+function addBuy(p){
+  var ex=buy.cart.filter(function(l){return l.pid===p.id})[0];
+  if(ex)ex.qty+=1;else buy.cart.push({pid:p.id,qty:1,cost:p.cost||0,lot:'',exp:''});
+  rBuyLines();
+}
+function buyCalc(){var sub=buy.cart.reduce(function(a,l){return a+l.qty*l.cost},0),iva=sub*(+$('#buyIva').value)/100;return {sub:sub,iva:iva,total:sub+iva}}
+function rBuyLines(){
+  var el=$('#buyLines');
+  if(!buy.cart.length)el.innerHTML='<div class="empty">Escanea o elige lo que llegó del proveedor.</div>';
+  else el.innerHTML=buy.cart.map(function(l,i){var p=byId(l.pid);return '<div class="line buy"><div class="nm"><b>'+esc(p.name)+'</b><span>Ahora: '+qf(stockOf(p.id))+' '+esc(p.unit)+'</span></div>'+
+    '<input type="number" min="0" step="any" value="'+l.qty+'" data-bl="'+i+'" data-f="qty" aria-label="Cantidad">'+
+    '<input type="number" min="0" value="'+l.cost+'" data-bl="'+i+'" data-f="cost" aria-label="Costo unitario">'+
+    '<input value="'+esc(l.lot)+'" data-bl="'+i+'" data-f="lot" placeholder="Lote" aria-label="Lote">'+
+    '<input type="date" value="'+esc(l.exp)+'" data-bl="'+i+'" data-f="exp" aria-label="Vencimiento">'+
+    '<div class="sub" data-bs="'+i+'">'+money(l.qty*l.cost)+'</div><button class="x" data-act="buyDel" data-i="'+i+'" aria-label="Quitar">×</button></div>'}).join('');
+  rBuyTot();
+}
+function rBuyTot(){var c=buyCalc();$('#buyTot').innerHTML='<div><span>Subtotal</span><span>'+money(c.sub)+'</span></div>'+(c.iva?'<div><span>IVA</span><span>'+money(c.iva)+'</span></div>':'')+'<div class="big"><span>Total compra</span><span>'+money(c.total)+'</span></div>'}
+function rComprar(){
+  $('#buyNew').hidden=ROLE!=='admin';
+  $('#pickBuy').innerHTML=pickHtml(db.products,$('#qBuy').value,'Buy');
+  $('#supList').innerHTML=db.suppliers.map(function(s){return '<option value="'+esc(s.name)+'">'}).join('');
+  var adm=ROLE==='admin',ss=$('#buySupSel'),sv=ss.value;
+  $('#buySup').hidden=!adm;ss.hidden=adm;
+  ss.innerHTML='<option value="">'+(db.suppliers.length?'Elige un proveedor…':'No hay proveedores registrados')+'</option>'+db.suppliers.map(function(s){return '<option>'+esc(s.name)+'</option>'}).join('');
+  ss.value=sv;
+  if(!$('#buyDate').value)$('#buyDate').value=dkey(Date.now());
+  rBuyLines();
+}
+function finishBuy(){
+  if(!buy.cart.length)return toast('Agrega productos a la compra',true);
+  var sup=(ROLE==='admin'?$('#buySup').value:$('#buySupSel').value).trim();if(!sup)return toast('Indica el proveedor',true);
+  for(var i=0;i<buy.cart.length;i++)if(!(buy.cart[i].qty>0))return toast('Revisa las cantidades',true);
+  var c=buyCalc(),id='c'+uid(),num='FC-'+String(db.seq.fc++).padStart(4,'0');
+  var d=$('#buyDate').value||dkey(Date.now()),when=new Date(d+'T12:00:00').toISOString();
+  var items=buy.cart.map(function(l){var p=byId(l.pid);return {pid:p.id,name:p.name,code:p.code,unit:p.unit,qty:l.qty,cost:l.cost,lot:l.lot,exp:l.exp}});
+  var pu={id:id,num:num,date:when,sup:sup,supInv:$('#buyInv').value.trim(),items:items,subtotal:c.sub,ivaPct:+$('#buyIva').value,iva:c.iva,total:c.total,paid:$('#buyPaid').value!=='Por pagar',pay:$('#buyPaid').value,payDate:$('#buyPaid').value!=='Por pagar'?new Date().toISOString():'',payEf:cashPart($('#buyPaid').value,c.total),status:'ok'};
+  db.purchases.push(pu);if(!supByName(sup))db.suppliers.push({id:'v'+uid(),name:sup,tel:''});
+  items.forEach(function(it){addMove({pid:it.pid,qty:it.qty,type:'compra',ref:id,cost:it.cost,lot:it.lot,exp:it.exp,date:when});byId(it.pid).cost=it.cost});
+  save();buy.cart=[];$('#buySup').value='';$('#buySupSel').value='';$('#buyInv').value='';render();showInvoice('purchases',pu);
+}
+
+/* ---------- INVENTORY ---------- */
+var invF='all',hlPid=null;
+function rInv(){
+  var sm=stockMap(),q=($('#qInv').value||'').toLowerCase(),val=0,low=0,exp=0,rows=[];
+  db.products.forEach(function(p){
+    var s=sm[p.id]||0,st=statusOf(p,s),ac=avgCost(p);val+=Math.max(s,0)*ac;
+    if(st.t==='Agotado'||st.t==='Reponer')low++;
+    var ne=nextExp(p.id);if(ne&&daysTo(ne)<=30&&s>0)exp++;
+    if(q&&p.name.toLowerCase().indexOf(q)<0&&p.code.indexOf(q)<0)return;
+    if(invF==='low'&&!(st.t==='Agotado'||st.t==='Reponer'))return;
+    if(invF==='exp'&&!(ne&&daysTo(ne)<=30&&s>0))return;
+    rows.push({p:p,s:s,st:st,ac:ac,ne:ne});
+  });
+  $('#invKpis').innerHTML='<div class="kpi"><small>Ítems</small><b>'+db.products.length+'</b><span>productos e insumos</span></div><div class="kpi"><small>Valor del inventario</small><b>'+money(val)+'</b><span>a costo promedio</span></div><div class="kpi"><small>Por reponer</small><b>'+low+'</b><span>agotados o bajo el mínimo</span></div><div class="kpi"><small>Por vencer</small><b>'+exp+'</b><span>en 30 días o menos</span></div>';
+  $('#invBody').innerHTML=rows.length?rows.map(function(r){
+    var p=r.p,pct=p.min?Math.min(100,r.s/(p.min*2)*100):(r.s>0?100:0),mk=r.st.k==='ok'?'':r.st.k;
+    return '<tr'+(hlPid===p.id?' class="hl"':'')+'><td><b>'+esc(p.name)+'</b><div class="mono">'+esc(p.code)+'</div></td><td>'+esc(p.cat)+'</td><td class="num"><b>'+qf(r.s)+'</b> '+esc(p.unit)+'</td><td style="min-width:90px"><div class="meter '+mk+'"><i style="width:'+pct+'%"></i></div></td><td class="num">'+qf(p.min)+'</td><td class="num">'+money(r.ac)+'</td><td class="num">'+money(Math.max(r.s,0)*r.ac)+'</td><td>'+(r.ne?fdate(r.ne+'T12:00:00'):'—')+'</td><td><span class="pill '+r.st.k+'">'+r.st.t+'</span></td><td style="white-space:nowrap"><button class="btn sm" data-act="kardex" data-id="'+p.id+'">Movimientos</button> <button class="btn sm" data-act="adjust" data-id="'+p.id+'">Ajustar</button></td></tr>';
+  }).join(''):'<tr><td colspan="10"><div class="empty" style="border:0">No hay ítems con este filtro.</div></td></tr>';
+}
+var TYPELBL={compra:'Compra',venta:'Venta',inicial:'Inventario inicial',merma:'Merma',uso:'Uso en producción',ajuste:'Ajuste'};
+function kardex(pid){
+  var p=byId(pid),bal=0,ms=db.moves.filter(function(m){return m.pid===pid}).sort(function(a,b){return a.date.localeCompare(b.date)});
+  var rows=ms.map(function(m){bal+=m.qty;var ref=m.ref?(db.sales.concat(db.purchases).filter(function(x){return x.id===m.ref})[0]||{}).num:'';return '<tr><td>'+fdt(m.date)+'</td><td>'+(TYPELBL[m.type]||m.type)+(ref?' · '+esc(ref):'')+(m.lot?' · lote '+esc(m.lot):'')+'</td><td class="num" style="color:var(--'+(m.qty<0?'bad':'ok')+')">'+(m.qty>0?'+':'')+qf(m.qty)+'</td><td class="num">'+qf(bal)+'</td></tr>'}).reverse().join('');
+  var lots=lotsOf(pid).map(function(l){return '<li><span>Lote '+esc(l.lot||'sin número')+(l.exp?' · vence '+fdate(l.exp+'T12:00:00'):'')+'</span><b>'+qf(l.rem)+' '+esc(p.unit)+'</b></li>'}).join('');
+  modal('<h3>'+esc(p.name)+'</h3><p class="mono">'+esc(p.code)+' · Existencias: <b style="color:var(--ink)">'+qf(bal)+' '+esc(p.unit)+'</b></p>'+(lots?'<div class="lbl" style="margin-top:12px">Lotes que quedan (primero el que vence antes)</div><ul class="plain">'+lots+'</ul>':'')+'<div class="lbl" style="margin:14px 0 6px">Movimientos</div><div class="tw" style="max-height:300px;overflow-y:auto"><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="num">Cantidad</th><th class="num">Saldo</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4"><div class="empty" style="border:0">Sin movimientos</div></td></tr>')+'</tbody></table></div><div class="foot"><button class="btn" data-act="close">Cerrar</button></div>',true);
+}
+function adjust(pid){
+  var p=byId(pid),s=stockOf(pid);
+  modal('<h3>Ajustar «'+esc(p.name)+'»</h3><p>Existencias actuales: <b>'+qf(s)+' '+esc(p.unit)+'</b></p><div class="fgrid"><div class="field"><label for="adType">Motivo</label><select id="adType"><option value="conteo">Conteo físico (cantidad real)</option><option value="entrada">Entrada manual</option><option value="merma">Merma o daño</option><option value="uso">Uso en producción</option></select></div><div class="field"><label for="adQty" id="adLbl">Cantidad contada</label><input id="adQty" type="number" min="0" step="any"></div><div class="field" style="grid-column:1/-1"><label for="adNote">Nota</label><input id="adNote" placeholder="Opcional"></div></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="adGo">Aplicar</button></div>');
+  $('#adType').onchange=function(){$('#adLbl').textContent=this.value==='conteo'?'Cantidad contada':'Cantidad'};
+  $('#adGo').onclick=function(){
+    var t=$('#adType').value,q=parseFloat($('#adQty').value);if(isNaN(q)||q<0)return toast('Escribe una cantidad válida',true);
+    var d=0,type='ajuste';
+    if(t==='conteo')d=q-s;else if(t==='entrada')d=q;else{d=-q;type=t}
+    if(s+d<-1e-9)return toast('No puedes sacar más de lo que hay ('+qf(s)+')',true);
+    if(Math.abs(d)<1e-9){closeModal();return toast('Sin diferencias')}
+    addMove({pid:pid,qty:d,type:type,ref:'',note:$('#adNote').value,cost:d>0?avgCost(p):null});
+    save();closeModal();toast('Inventario actualizado');render();
+  };
+}
+
+/* ---------- CATALOG ---------- */
+function rProd(){
+  var q=($('#qProd').value||'').toLowerCase();
+  var rows=db.products.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0||p.code.indexOf(q)>=0});
+  $('#prodBody').innerHTML=rows.length?rows.map(function(p){var m=p.price>0?Math.round((p.price-p.cost)/p.price*100):null;var actions=ROLE==='admin'?'<button class="btn sm" data-act="editProd" data-id="'+p.id+'">Editar</button> <button class="btn sm danger" data-act="delProd" data-id="'+p.id+'">Eliminar</button>':'<button class="btn sm" data-act="editProd" data-id="'+p.id+'">Cambiar precio</button>';return '<tr><td class="mono">'+esc(p.code)+'</td><td>'+(p.img?'<img class="thumb" src="'+esc(p.img)+'" alt="">':'')+'<b>'+esc(p.name)+'</b></td><td>'+esc(p.cat)+'</td><td>'+esc(p.unit)+'</td><td class="num">'+(p.price?money(p.price):'—')+'</td><td class="num">'+money(p.cost)+'</td><td class="num">'+(m==null?'—':m+'%')+'</td><td style="white-space:nowrap">'+actions+'</td></tr>'}).join(''):'<tr><td colspan="8"><div class="empty" style="border:0">Aún no hay productos. Crea el primero o escanea un código en Comprar.</div></td></tr>';
+}
+
+/* ---------- INVOICES ---------- */
+var facK='sales';
+function rFac(){
+  if(ROLE==='emp'){facK='sales';$('#facKind').hidden=true;$('#facTitle').textContent='Historial de ventas';$('#facSub').textContent='Las ventas que se han facturado.'}
+  else{$('#facKind').hidden=false;$('#facTitle').textContent='Facturas';$('#facSub').textContent='Historial de ventas y compras.'}
+  var q=($('#qFac').value||'').toLowerCase(),list=db[facK].slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+  $('#facHead').innerHTML=facK==='sales'?'<tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Pago</th><th class="num">Total</th><th>Estado</th></tr>':'<tr><th>N.º</th><th>Fecha</th><th>Proveedor</th><th>Fact. proveedor</th><th class="num">Total</th><th>Estado</th></tr>';
+  list=list.filter(function(x){return !q||x.num.toLowerCase().indexOf(q)>=0||(x.cust||x.sup||'').toLowerCase().indexOf(q)>=0});
+  $('#facBody').innerHTML=list.length?list.map(function(x){
+    var st=x.status==='anulada'?'<span class="pill mute">Anulada</span>':(facK==='purchases'&&!x.paid?'<span class="pill warn">Por pagar</span>':'<span class="pill ok">'+(facK==='sales'&&x.pay==='Crédito (fiado)'?'Fiado':'Pagada')+'</span>');
+    return '<tr data-act="openInv" data-id="'+x.id+'" style="cursor:pointer"><td><b>'+x.num+'</b></td><td>'+fdt(x.date)+'</td><td>'+esc(facK==='sales'?(x.cust||'Consumidor final'):x.sup)+'</td><td>'+esc(facK==='sales'?x.pay:(x.supInv||'—'))+'</td><td class="num">'+money(x.total)+'</td><td>'+st+'</td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty" style="border:0">Sin facturas.</div></td></tr>';
+}
+function invText(kind,x){
+  var L=[];L.push((db.settings.biz||'')+(db.settings.nit?' · NIT '+db.settings.nit:''));
+  L.push((kind==='sales'?'FACTURA DE VENTA ':'FACTURA DE COMPRA ')+x.num+' · '+fdt(x.date));
+  L.push(kind==='sales'?'Cliente: '+(x.cust||'Consumidor final'):'Proveedor: '+x.sup+(x.supInv?' · Fact. '+x.supInv:''));L.push('');
+  x.items.forEach(function(i){L.push(qf(i.qty)+' '+i.unit+' × '+i.name+' @ '+money(kind==='sales'?i.price:i.cost)+' = '+money(i.qty*(kind==='sales'?i.price:i.cost)))});
+  L.push('');L.push('Subtotal: '+money(x.subtotal));if(x.disc)L.push('Descuento: -'+money(x.disc));if(x.iva)L.push('IVA '+x.ivaPct+'%: '+money(x.iva));L.push('TOTAL: '+money(x.total));
+  return L.join('\n');
+}
+function waSend(text){
+  var n=String(db.settings.wa||'').replace(/\D/g,'');
+  var w=window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank');
+  if(!w)toast('Tu navegador bloqueó la ventana. Permite ventanas emergentes.',true);
+}
+function lowItems(ids){
+  var sm=stockMap();
+  return db.products.filter(function(p){return p.min&&(sm[p.id]||0)<=p.min&&(!ids||ids.indexOf(p.id)>=0)}).map(function(p){return {p:p,s:sm[p.id]||0}});
+}
+function lowMsg(list){
+  return '⚠️ *'+(db.settings.biz||'Salsería')+'* · Stock bajo\n'+list.map(function(r){return '• '+r.p.name+': quedan '+qf(r.s)+' '+r.p.unit+' (mínimo '+qf(r.p.min)+')'}).join('\n');
+}
+function purMsg(x){
+  return '🧾 *'+(db.settings.biz||'Salsería')+'* · Compra '+x.num+'\nProveedor: '+x.sup+'\n'+x.items.map(function(i){return '• '+i.name+': '+qf(i.qty)+' '+i.unit+' × '+money(i.cost)}).join('\n')+'\nTotal: '+money(x.total)+' ('+(x.paid?'pagada':'por pagar')+')';
+}
+function showInvoice(kind,x){
+  var s=kind==='sales',rows=x.items.map(function(i){var u=s?i.price:i.cost;return '<tr><td>'+esc(i.name)+(i.lot?'<div class="mono">Lote '+esc(i.lot)+(i.exp?' · vence '+fdate(i.exp+'T12:00:00'):'')+'</div>':'')+'</td><td class="num">'+qf(i.qty)+' '+esc(i.unit)+'</td><td class="num">'+money(u)+'</td><td class="num">'+money(i.qty*u)+'</td></tr>'}).join('');
+  modal('<div class="inv"><div class="ih">'+(db.settings.logoData?'<img class="inv-logo" src="'+db.settings.logoData+'" alt="Logo del negocio">':'')+'<div><b>'+esc(db.settings.biz||'SALERÍA')+'</b><div class="mono">'+(db.settings.nit?'NIT '+esc(db.settings.nit)+' · ':'')+esc(db.settings.addr||'')+(db.settings.tel?' · Tel. '+esc(db.settings.tel):'')+'</div></div><div><b>'+(s?'FACTURA DE VENTA':'FACTURA DE COMPRA')+'</b><div style="font-size:15px;font-weight:700">'+x.num+'</div><div class="mono">Fecha: '+fdt(x.date)+'</div>'+(x.status==='anulada'?'<div class="pill mute">ANULADA</div>':'')+'</div></div>'+
+   '<div class="inv-meta" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;padding:9px;background:#f5f5f5;border:1px solid #ddd"><div><span class="mono">'+(s?'CLIENTE':'PROVEEDOR')+'</span><br><b>'+esc(s?(x.cust||'Consumidor final'):x.sup)+'</b></div><div><span class="mono">'+(s?'FORMA DE PAGO':'ESTADO')+'</span><br><b>'+esc(s?x.pay:(x.paid?'Pagada':'Por pagar'))+'</b></div></div>'+
+   '<div class="tw"><table><thead><tr><th>Descripción del producto</th><th class="num">Cantidad</th><th class="num">Precio unit.</th><th class="num">Importe</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<div class="tot"><div><span>Subtotal</span><b>'+money(x.subtotal)+'</b></div>'+(x.disc?'<div><span>Descuento</span><b>−'+money(x.disc)+'</b></div>':'')+(x.iva?'<div><span>IVA ('+x.ivaPct+'%)</span><b>'+money(x.iva)+'</b></div>':'')+'<div class="big"><span>TOTAL A PAGAR</span><span>'+money(x.total)+'</span></div>'+(s&&x.pay==='Efectivo'?'<div><span>Valor recibido</span><b>'+money(x.rec)+'</b></div><div><span>Cambio entregado</span><b>'+money(Math.max(0,x.rec-x.total))+'</b></div>':'')+'<div><span>Estado</span><b>'+esc(x.status==='anulada'?'ANULADA':(s&&x.pay==='Crédito (fiado)'?'Pendiente / crédito':'Pagada'))+'</b></div></div><div class="inv-thanks">Conserve esta factura como soporte de su compra'+(db.settings.biz?' · '+esc(db.settings.biz):'')+'</div></div>'+
+   '<div class="foot">'+(s?'<button class="btn" id="invPrint">Imprimir factura</button>':'')+(x.status!=='anulada'&&ROLE==='admin'?'<button class="btn danger" id="anul">Anular</button>':'')+(x.status!=='anulada'&&(kind==='purchases'||lowItems(x.items.map(function(i){return i.pid})).length)?'<button class="btn" id="wa">'+(kind==='purchases'?'Avisar compra por WhatsApp':'⚠️ Avisar stock bajo por WhatsApp')+'</button>':'')+'<button class="btn" id="cp">Copiar texto</button><button class="btn pri" data-act="close">Listo</button></div>',true);
+  $('#cp').onclick=function(){copyText(invText(kind,x))};
+  var ip=$('#invPrint');if(ip)ip.onclick=function(){window.print()};
+  var wb=$('#wa');if(wb)wb.onclick=function(){
+    if(kind==='purchases')waSend(purMsg(x));
+    else waSend(lowMsg(lowItems(x.items.map(function(i){return i.pid}))));
+  };
+  var a=$('#anul');if(a)a.onclick=function(){askConfirm('Se anula '+x.num+' y el inventario vuelve a como estaba antes de esta factura.',function(){x.status='anulada';db.moves=db.moves.filter(function(m){return m.ref!==x.id});save();toast('Factura anulada');render()},'Anular factura')};
+}
+
+/* ---------- HOME ---------- */
+function rInicio(){
+  var days=+$('#period').value,since=days===0?dkey(Date.now()):dkey(Date.now()-(days-1)*DAY),all=days>=9999;
+  var inP=function(x){return x.status!=='anulada'&&(all||dkey(x.date)>=since)};
+  var S=db.sales.filter(inP),Pu=db.purchases.filter(inP);
+  var tv=S.reduce(function(a,x){return a+x.total},0),tc=Pu.reduce(function(a,x){return a+x.total},0);
+  var gain=S.reduce(function(a,x){return a+x.items.reduce(function(b,i){return b+(i.price-i.cost)*i.qty},0)-x.disc},0);
+  var sm=stockMap(),val=db.products.reduce(function(a,p){return a+Math.max(sm[p.id]||0,0)*avgCost(p)},0);
+  $('#invPeriodTxt').textContent=days===0?'Hoy':all?'Todo el historial':'Desde '+fdate(since+'T12:00:00');
+  $('#kpis').innerHTML='<div class="kpi"><small>Ventas</small><b>'+money(tv)+'</b><span>'+S.length+' facturas</span></div><div class="kpi"><small>Utilidad bruta</small><b>'+money(gain)+'</b><span>venta menos costo</span></div><div class="kpi"><small>Compras</small><b>'+money(tc)+'</b><span>'+Pu.length+' facturas</span></div><div class="kpi"><small>Valor inventario</small><b>'+money(val)+'</b><span>hoy, a costo promedio</span></div>';
+  $('#demoBanner').innerHTML=db.demo?'<div class="banner"><span>Estás viendo datos de ejemplo. Bórralos para registrar tu inventario real.</span><button class="btn sm" data-act="goWipe">Empezar de cero</button></div>':'';
+  var bars=[],mx=1;for(var i=6;i>=0;i--){var k=dkey(Date.now()-i*DAY),v=db.sales.filter(function(x){return x.status!=='anulada'&&dkey(x.date)===k}).reduce(function(a,x){return a+x.total},0);mx=Math.max(mx,v);bars.push({k:k,v:v})}
+  $('#bars').innerHTML=bars.map(function(b){return '<div><em>'+(b.v?Math.round(b.v/1000)+'k':'')+'</em><i style="height:'+Math.round(b.v/mx*100*.8)+'%"></i><small>'+new Date(b.k+'T12:00:00').toLocaleDateString('es-CO',{weekday:'short'})+'</small></div>'}).join('');
+  var low=db.products.map(function(p){return {p:p,s:sm[p.id]||0}}).filter(function(r){return r.p.min&&r.s<=r.p.min}).sort(function(a,b){return a.s/a.p.min-b.s/b.p.min}).slice(0,6);
+  $('#lowList').innerHTML=low.length?low.map(function(r){return '<li><span>'+esc(r.p.name)+'</span><span><b>'+qf(r.s)+'</b> / '+qf(r.p.min)+' '+esc(r.p.unit)+'</span></li>'}).join(''):'<li style="color:var(--muted)">Todo está sobre el mínimo.</li>';
+  var tp={};S.forEach(function(x){x.items.forEach(function(i){tp[i.name]=(tp[i.name]||0)+i.qty*i.price})});
+  var top=Object.keys(tp).map(function(n){return [n,tp[n]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);
+  $('#topList').innerHTML=top.length?top.map(function(t){return '<li><span>'+esc(t[0])+'</span><b>'+money(t[1])+'</b></li>'}).join(''):'<li style="color:var(--muted)">Sin ventas en este período.</li>';
+  var unp=db.purchases.filter(function(x){return !x.paid&&x.status!=='anulada'});
+  $('#payList').innerHTML=unp.length?unp.map(function(x){return '<li><span>'+esc(x.sup)+'<div class="mono">'+x.num+' · '+fdate(x.date)+'</div></span><span class="row"><b>'+money(x.total)+'</b><button class="btn sm" data-act="paid" data-id="'+x.id+'">Marcar pagada</button></span></li>'}).join(''):'<li style="color:var(--muted)">No debes nada a proveedores.</li>';
+}
+
+/* ---------- CASH DRAWER (ESC/POS) ---------- */
+var drawerUsb=null,drawerSerial=null;
+function drawerStatus(t){var el=$('#drawerStatus');if(el)el.textContent=t}
+async function connectDrawer(){
+  try{
+    if(navigator.usb){drawerUsb=await navigator.usb.requestDevice({filters:[]});await drawerUsb.open();if(drawerUsb.configuration===null)await drawerUsb.selectConfiguration(1);var intf=drawerUsb.configuration.interfaces.find(function(x){return x.alternates.some(function(a){return a.endpoints.some(function(e){return e.direction==='out'})})});if(!intf)throw new Error('La impresora no ofrece un canal USB de salida.');await drawerUsb.claimInterface(intf.interfaceNumber);var alt=intf.alternates.find(function(a){return a.endpoints.some(function(e){return e.direction==='out'})});var ep=alt.endpoints.find(function(e){return e.direction==='out'});drawerUsb._drawerEndpoint=ep.endpointNumber;drawerUsb._drawerInterface=intf.interfaceNumber;drawerStatus('Conectada por USB: '+(drawerUsb.productName||'impresora USB')+'. Ya puedes probar la gaveta.');toast('Impresora conectada');return;
+    }
+    if(navigator.serial){drawerSerial=await navigator.serial.requestPort();await drawerSerial.open({baudRate:9600});drawerStatus('Conectada por puerto serial. Ya puedes probar la gaveta.');toast('Impresora conectada');return;}
+    throw new Error('Este navegador no permite conexión USB/serial. Usa Chrome de escritorio compatible.');
+  }catch(e){drawerStatus('No se pudo conectar: '+(e.message||e));toast('No se pudo conectar la caja',true)}
+}
+async function reconnectDrawer(){
+  try{
+    if(navigator.usb&&navigator.usb.getDevices){var ds=await navigator.usb.getDevices();if(ds.length){drawerUsb=ds[0];if(!drawerUsb.opened)await drawerUsb.open();if(drawerUsb.configuration===null)await drawerUsb.selectConfiguration(1);var it=drawerUsb.configuration.interfaces.find(function(x){return x.alternates.some(function(a){return a.endpoints.some(function(e){return e.direction==='out'})})});if(it){await drawerUsb.claimInterface(it.interfaceNumber);var al=it.alternates.find(function(a){return a.endpoints.some(function(e){return e.direction==='out'})});var ep=al.endpoints.find(function(e){return e.direction==='out'});drawerUsb._drawerEndpoint=ep.endpointNumber;drawerUsb._drawerInterface=it.interfaceNumber;drawerStatus('Impresora lista para imprimir automáticamente.');return}}}
+    if(navigator.serial&&navigator.serial.getPorts){var ps=await navigator.serial.getPorts();if(ps.length){drawerSerial=ps[0];if(!drawerSerial.readable&&!drawerSerial.writable)await drawerSerial.open({baudRate:9600});drawerStatus('Impresora serial lista para imprimir automáticamente.');return}}
+  }catch(e){drawerStatus('Vuelve a conectar la impresora desde Ajustes para imprimir automáticamente.')}
+}
+async function openCashDrawer(){
+  var cmd=new Uint8Array([27,112,0,25,250]);
+  try{
+    if(drawerUsb&&drawerUsb.opened){await drawerUsb.transferOut(drawerUsb._drawerEndpoint,cmd);toast('Orden de apertura enviada');return true;}
+    if(drawerSerial&&drawerSerial.writable){var writer=drawerSerial.writable.getWriter();await writer.write(cmd);writer.releaseLock();toast('Orden de apertura enviada');return true;}
+    drawerStatus('Conecta primero la impresora/caja desde Ajustes.');toast('Conecta primero la impresora o gaveta en Ajustes',true);return false;
+  }catch(e){drawerStatus('Error al enviar la orden: '+(e.message||e));toast('No se pudo abrir la caja',true);return false}
+}
+function receiptText(x){
+  var out=[];var clean=function(v){return String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ')};
+  var line=function(a,b){a=clean(a);b=clean(b);var w=40;var left=a.slice(0,Math.max(0,w-b.length-1));out.push(left+' '.repeat(Math.max(1,w-left.length-b.length))+b)};
+  out.push('\x1B\x40','\x1B\x61\x01','\x1B\x45\x01',clean(db.settings.biz||'SALseria').slice(0,40),'\x1B\x45\x00');
+  if(db.settings.nit)out.push('NIT: '+clean(db.settings.nit));if(db.settings.addr)out.push(clean(db.settings.addr));if(db.settings.tel)out.push('Tel: '+clean(db.settings.tel));
+  out.push('----------------------------------------','FACTURA DE VENTA',clean(x.num),clean(fdt(x.date)),'----------------------------------------','\x1B\x61\x00','Cliente: '+clean(x.cust||'Consumidor final'),'Pago: '+clean(x.pay),'----------------------------------------');
+  x.items.forEach(function(i){out.push(clean(i.name).slice(0,40),qf(i.qty)+' '+clean(i.unit)+' x '+money(i.price), '  '+money(i.qty*i.price))});
+  out.push('----------------------------------------');if(x.disc)line('Descuento', '-'+money(x.disc));if(x.iva)line('IVA '+x.ivaPct+'%',money(x.iva));line('SUBTOTAL',money(x.subtotal));out.push('\x1B\x45\x01');line('TOTAL',money(x.total));out.push('\x1B\x45\x00');if(x.rec>x.total&&x.pay==='Efectivo'){line('Recibido',money(x.rec));line('Devuelta',money(x.rec-x.total))}out.push('----------------------------------------','Gracias por su compra','\n\n\n');return out.join('\n');
+}
+async function printSaleAndOpenDrawer(x){
+  var autoPrint=db.settings.autoPrint!==false,autoDrawer=db.settings.autoDrawer!==false;
+  if(!autoPrint&&!autoDrawer){showInvoice('sales',x);return}
+  try{
+    if(!drawerUsb&&!drawerSerial)throw new Error('Conecta la impresora térmica desde Ajustes antes de facturar para imprimir sin ventanas.');
+    var bytes=new TextEncoder().encode(receiptText(x));
+    var cut=new Uint8Array([29,86,66,0]);
+    var pulse=autoDrawer?new Uint8Array([27,112,0,25,250]):null;
+    if(drawerUsb&&drawerUsb.opened){
+      var r1=await drawerUsb.transferOut(drawerUsb._drawerEndpoint,bytes);if(r1.status!=='ok')throw new Error('La impresora rechazó la factura.');
+      await drawerUsb.transferOut(drawerUsb._drawerEndpoint,cut);
+      if(pulse){await new Promise(function(r){setTimeout(r,250)});var rp=await drawerUsb.transferOut(drawerUsb._drawerEndpoint,pulse);if(rp.status!=='ok')throw new Error('La impresora no aceptó la orden para abrir la caja.');}
+    }else if(drawerSerial&&drawerSerial.writable){
+      var writer=drawerSerial.writable.getWriter();try{await writer.write(bytes);await writer.write(cut);if(pulse){await new Promise(function(r){setTimeout(r,250)});await writer.write(pulse)}}finally{writer.releaseLock()}
+    }
+    toast('Factura enviada a imprimir'+(autoDrawer?' y pulso de apertura enviado a la gaveta':''));
+  }catch(e){
+    if(autoPrint){
+      showInvoice('sales',x);
+      toast('No hay impresora térmica conectada. Se abrirá la impresión del teléfono o navegador.',true);
+      setTimeout(function(){try{window.print()}catch(_){ }},450);
+    }else{
+      toast('Venta guardada. '+(e.message||'No se pudo abrir la caja.'),true);
+      showInvoice('sales',x);
+    }
+  }
+}
+
+/* ---------- SETTINGS ---------- */
+function rAjustes(){var s=db.settings;$('#sBiz').value=s.biz||'';$('#sNit').value=s.nit||'';$('#sAddr').value=s.addr||'';$('#sTel').value=s.tel||'';$('#sWa').value=s.wa||'';var lp=$('#logoPreview');if(lp)lp.innerHTML=s.logoData?'<img src="'+s.logoData+'" alt="Logo actual" style="max-width:150px;max-height:70px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:5px">':'<span class="hint">No hay logo cargado.</span>';$('#autoPrint').checked=s.autoPrint!==false;$('#autoDrawer').checked=s.autoDrawer!==false;renderAccounts()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act],[data-tab],[data-demo]');if(!t)return;
+  if(t.dataset.tab){closeModal();return go(t.dataset.tab)}
+  if(t.dataset.demo){var i=$('#'+t.dataset.demo);i.value=t.textContent;i.focus();return}
+  var a=t.dataset.act,id=t.dataset.id,i=+t.dataset.i;
+  if(a==='accountEdit'){var ac=(db.accounts||[]).filter(function(x){return x.id===id})[0];if(ac)accountForm(ac);return}
+  if(a==='accountDelete'){var da=(db.accounts||[]).filter(function(x){return x.id===id})[0];if(!da)return;if(da.role==='admin'&&da.active!==false&&(db.accounts||[]).filter(function(x){return x.role==='admin'&&x.active!==false}).length<=1)return toast('No puedes eliminar el último administrador.',true);askConfirm('¿Eliminar la cuenta de '+da.name+'?',function(){db.accounts=db.accounts.filter(function(x){return x.id!==id});save();renderAccounts();toast('Cuenta eliminada')},'Eliminar');return}
+  if(a==='close')closeModal();
+  else if(a==='pickSale')addSale(byId(id));
+  else if(a==='pickBuy')addBuy(byId(id));
+  else if(a==='saleDel'){sale.cart.splice(i,1);rSaleLines()}
+  else if(a==='buyDel'){buy.cart.splice(i,1);rBuyLines()}
+  else if(a==='kardex')kardex(id);
+  else if(a==='adjust')adjust(id);
+  else if(a==='editProd')productForm(byId(id));
+  else if(a==='delProd'){var p=byId(id);if(db.moves.some(function(m){return m.pid===id}))toast('«'+p.name+'» tiene movimientos. Ajusta su existencia a 0 en vez de eliminarlo.',true);else askConfirm('¿Eliminar «'+p.name+'» del catálogo?',function(){db.products=db.products.filter(function(x){return x.id!==id});save();render()},'Eliminar')}
+  else if(a==='openInv'){var x=db[facK].filter(function(r){return r.id===id})[0];if(x)showInvoice(facK,x)}
+  else if(a==='paid'){db.purchases.filter(function(x){return x.id===id})[0].paid=true;save();rInicio();toast('Compra marcada como pagada')}
+  else if(a==='goWipe')go('ajustes');
+  else if(a==='closeView'){var cv=db.closures.filter(function(r){return r.id===id})[0];if(cv)closeView(cv)}
+  else if(a==='supEdit')supplierForm(supById(id));
+  else if(a==='supDel'){var sp=supById(id);askConfirm('¿Eliminar a «'+sp.name+'» de la lista de proveedores? Sus compras anteriores se conservan.',function(){db.suppliers=db.suppliers.filter(function(x){return x.id!==id});save();render();toast('Proveedor eliminado')},'Eliminar')}
+  else if(a==='supWa'){var sw=supById(id);waTo(waNum(sw.tel),'Hola '+sw.name+', te escribimos de '+(db.settings.biz||'la salsería')+'.')}
+  else if(a==='openSale'){var sx=db.sales.filter(function(r){return r.id===id})[0];if(sx)showInvoice('sales',sx)}
+  else if(a==='expPay')expPay(id);
+  else if(a==='expDel')askConfirm('¿Eliminar este registro de gasto?',function(){db.expenses=db.expenses.filter(function(x){return x.id!==id});save();render();toast('Gasto eliminado')},'Eliminar');
+  else if(a==='custCobro')custPay(id,'cobro');
+  else if(a==='custShare')cobroImage(id,0);
+  else if(a==='custDet')custDet(id);
+  else if(a==='custPay')custPay(id);
+  else if(a==='custEdit')customerForm(custById(id));
+  else if(a==='waLow'){var L=lowItems();if(!L.length)toast('Todo está sobre el mínimo');else waSend(lowMsg(L))}
+});
+$('#modal').addEventListener('mousedown',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(ROLE&&h&&h!==cur)go(h)});
+
+$('#period').onchange=rInicio;
+bindScan('#scanSale',function(p){addSale(p);hl('#scanSale')});
+bindScan('#scanBuy',function(p){addBuy(p);toast('Agregado: '+p.name)});
+bindScan('#scanInv',function(p){hlPid=p.id;$('#qInv').value='';invF='all';$$('#invFilter button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f==='all')});rInv();var r=$('#invBody tr.hl');if(r)r.scrollIntoView({block:'center'});kardex(p.id)});
+function hl(){}
+$('#qSale').oninput=function(){$('#pickSale').innerHTML=pickHtml(finished(),this.value,'Sale')};
+$('#qBuy').oninput=function(){$('#pickBuy').innerHTML=pickHtml(db.products,this.value,'Buy')};
+$('#qInv').oninput=function(){hlPid=null;rInv()};$('#qProd').oninput=rProd;$('#qFac').oninput=rFac;
+$('#saleLines').addEventListener('change',function(e){
+  var el=e.target,i=el.dataset.sl;if(i==null)return;var l=sale.cart[i],v=parseFloat(el.value);if(isNaN(v)||v<0)v=0;
+  if(el.dataset.f==='qty'&&!l.custom){var s=stockOf(l.pid);if(v>s){v=s;toast('Máximo disponible: '+qf(s),true);el.value=v}}
+  l[el.dataset.f]=v;$('[data-ss="'+i+'"]').textContent=money(l.qty*l.price);rSaleTot();
+});
+$('#buyLines').addEventListener('change',function(e){
+  var el=e.target,i=el.dataset.bl;if(i==null)return;var l=buy.cart[i],f=el.dataset.f;
+  if(f==='qty'||f==='cost'){var v=parseFloat(el.value);l[f]=isNaN(v)||v<0?0:v}else l[f]=el.value;
+  $('[data-bs="'+i+'"]').textContent=money(l.qty*l.cost);rBuyTot();
+});
+['saleDisc','saleIva','saleRec','salePay'].forEach(function(id){$('#'+id).addEventListener('input',rSaleTot)});
+$('#buyIva').addEventListener('input',rBuyTot);
+$('#salePay').addEventListener('change',rCred);$('#salePay').addEventListener('input',rCred);
+$('#saleCredCust').addEventListener('change',rCredInfo);
+$('#saleCredNew').onclick=function(){customerForm(null,function(c){rCred();$('#saleCredCust').value=c.id;rCredInfo()})};
+$('#saleGo').onclick=finishSale;$('#saleCustom').onclick=customSaleForm;$('#saleClr').onclick=function(){sale.cart=[];rSaleLines()};
+$('#buyGo').onclick=finishBuy;$('#buyClr').onclick=function(){buy.cart=[];rBuyLines()};
+$('#buyNew').onclick=function(){productForm(null,null,function(p){addBuy(p)})};
+$('#invNew').onclick=function(){productForm(null,null,function(p){hlPid=p.id;rInv()})};
+$('#prodNew').onclick=function(){productForm(null)};
+$('#invFilter').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;invF=b.dataset.f;$$('#invFilter button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});hlPid=null;rInv()});
+$('#facKind').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;facK=b.dataset.k;$$('#facKind button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rFac()});
+$('#sSave').onclick=function(){db.settings=Object.assign({},db.settings,{biz:$('#sBiz').value.trim()||'Mi salsería',nit:$('#sNit').value.trim(),addr:$('#sAddr').value.trim(),tel:$('#sTel').value.trim(),wa:$('#sWa').value.replace(/\D/g,'')});save();render();toast('Datos guardados')};
+$('#sLogo').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Selecciona una imagen válida',true);var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var scale=Math.min(1,500/im.width,300/im.height),w=Math.max(1,Math.round(im.width*scale)),h=Math.max(1,Math.round(im.height*scale)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);db.settings.logoData=c.toDataURL('image/jpeg',0.82);save();rAjustes();toast('Logo guardado y listo para la factura')};im.onerror=function(){toast('No se pudo leer la imagen',true)};im.src=rd.result};rd.readAsDataURL(f)};
+$('#logoRemove').onclick=function(){delete db.settings.logoData;save();rAjustes();toast('Logo quitado')};
+$('#drawerConnect').onclick=connectDrawer;
+$('#drawerTest').onclick=openCashDrawer;
+$('#autoPrint').onchange=function(){db.settings.autoPrint=this.checked;save();toast('Preferencia de impresión guardada')};
+$('#autoDrawer').onchange=function(){db.settings.autoDrawer=this.checked;save();toast('Preferencia de apertura de gaveta guardada')};
+$('#printTest').onclick=function(){var demo={num:'PRUEBA',date:new Date().toISOString(),cust:'Prueba de impresión',pay:'Efectivo',items:[{name:'Factura de prueba',qty:1,unit:'unid',price:1000}],subtotal:1000,disc:0,iva:0,ivaPct:0,total:1000,rec:1000};showInvoice('sales',demo);setTimeout(function(){try{window.print()}catch(e){toast('No se pudo abrir la impresión',true)}},350)};
+$('#bkShow').onclick=function(){$('#bkText').value=JSON.stringify(db)};
+$('#bkCopy').onclick=function(){copyText(JSON.stringify(db))};
+$('#bkFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#bkText').value=r.result;toast('Archivo cargado. Presiona Restaurar.')};r.readAsText(f)};
+$('#bkRestore').onclick=function(){
+  var d;try{d=JSON.parse($('#bkText').value)}catch(e){return toast('El texto no es una copia válida',true)}
+  if(!d||!Array.isArray(d.products)||!Array.isArray(d.moves))return toast('El texto no es una copia válida',true);
+  askConfirm('Se reemplazarán todos los datos actuales por los de la copia.',function(){db=d;db.demo=!!d.demo;migrate(db);save();render();toast('Copia restaurada')},'Restaurar');
+};
+$('#wipe').onclick=function(){askConfirm('Se borran productos, facturas e inventario de este navegador. No se puede deshacer.',function(){db={products:[],sales:[],purchases:[],moves:[],suppliers:[],settings:db.settings,seq:{fv:1,fc:1},demo:false,closures:db.closures||[],customers:[],payments:[],expenses:[]};sale.cart=[];buy.cart=[];save();go('inventario');toast('Listo. Crea tu primer ítem o escanea un código.')},'Borrar todo')};
+
+
+/* ---------- PROVEEDORES ---------- */
+function supByName(n){n=String(n||'').toLowerCase();return db.suppliers.filter(function(x){return x.name.toLowerCase()===n})[0]}
+function supById(id){return db.suppliers.filter(function(x){return x.id===id})[0]}
+function rProveedores(){
+  var q=($('#qSup').value||'').toLowerCase();
+  var rows=db.suppliers.filter(function(x){return !q||x.name.toLowerCase().indexOf(q)>=0||String(x.tel||'').indexOf(q)>=0}).sort(function(a,b){return a.name.localeCompare(b.name)});
+  $('#supBody').innerHTML=rows.length?rows.map(function(x){
+    var pu=db.purchases.filter(function(c){return c.sup===x.name&&c.status!=='anulada'}),owe=pu.filter(function(c){return !c.paid}).reduce(function(a,c){return a+c.total},0);
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td class="mono">'+esc(x.tel||'—')+'</td><td class="num">'+pu.length+'</td><td class="num">'+(owe>0?'<span class="pill warn">'+money(owe)+'</span>':'—')+'</td><td style="white-space:nowrap">'+(x.tel?'<button class="btn sm" data-act="supWa" data-id="'+x.id+'">WhatsApp</button> ':'')+'<button class="btn sm" data-act="supEdit" data-id="'+x.id+'">Editar</button> <button class="btn sm danger" data-act="supDel" data-id="'+x.id+'">Eliminar</button></td></tr>'}).join(''):'<tr><td colspan="5"><div class="empty" style="border:0">Aún no hay proveedores. Crea el primero.</div></td></tr>';
+}
+function supplierForm(sp){
+  var isNew=!sp;sp=sp||{name:'',tel:''};
+  modal('<h3>'+(isNew?'Nuevo proveedor':'Editar proveedor')+'</h3><div class="fgrid"><div class="field" style="grid-column:1/-1"><label for="spName">Nombre del proveedor</label><input id="spName" value="'+esc(sp.name)+'" placeholder="Ej. Agroinsumos del Valle"></div><div class="field" style="grid-column:1/-1"><label for="spTel">Teléfono</label><input id="spTel" type="tel" inputmode="tel" value="'+esc(sp.tel||'')+'" placeholder="3105550142"></div></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="spSave">Guardar</button></div>');
+  $('#spSave').onclick=function(){
+    var n=$('#spName').value.trim(),t=$('#spTel').value.trim();
+    if(!n)return toast('Escribe el nombre',true);
+    var dup=supByName(n);if(dup&&dup!==sp)return toast('Ya existe un proveedor con ese nombre',true);
+    if(isNew)db.suppliers.push({id:'v'+uid(),name:n,tel:t});
+    else{var old=sp.name;sp.name=n;sp.tel=t;if(old!==n)db.purchases.forEach(function(c){if(c.sup===old)c.sup=n})}
+    save();closeModal();toast(isNew?'Proveedor guardado':'Cambios guardados');render();
+  };
+}
+$('#supNew').onclick=function(){supplierForm(null)};
+$('#qSup').oninput=rProveedores;
+
+/* ---------- GASTOS ---------- */
+var EXP_PAYS=['Efectivo','Nequi','Transferencia','Mitad efectivo / mitad transferencia','Por pagar'];
+var expF='all';
+function cashPart(pay,total){return pay==='Efectivo'?total:(pay.indexOf('Mitad')===0?total/2:0)}
+function expSettle(x,pay){x.pay=pay;x.paid=pay!=='Por pagar';x.payDate=x.paid?new Date().toISOString():'';x.payEf=x.paid?cashPart(pay,x.total):0}
+function rGastos(){
+  var emp=ROLE!=='admin';
+  $('#expList').hidden=emp;$('#expNew').hidden=emp;$('#expInline').hidden=!emp;
+  if(emp){eiFill();return}
+  var today=dkey(Date.now()),adm=ROLE==='admin',sum=function(l){return l.reduce(function(a,x){return a+x.total},0)};
+  var all=db.expenses.concat(adm?[]:db.purchases.filter(function(x){return x.status!=='anulada'&&dkey(x.date)===today}).map(function(x){return {id:x.id,date:x.date,kind:'proveedor',name:x.sup,qty:x.items.length+(x.items.length===1?' ítem':' ítems'),total:x.total,note:'Factura '+x.num,pay:x.pay||(x.paid?'Pagada':'Por pagar'),paid:x.paid,_pu:true}}));
+  var k='<div class="kpi"><small>Gastos de hoy</small><b>'+money(sum(all.filter(function(x){return dkey(x.date)===today})))+'</b><span>registrados hoy</span></div>';
+  if(adm){
+    k+='<div class="kpi"><small>Últimos 7 días</small><b>'+money(sum(db.expenses.filter(function(x){return dkey(x.date)>=dkey(Date.now()-6*DAY)})))+'</b><span>gastos y proveedores</span></div>';
+    k+='<div class="kpi"><small>Por pagar</small><b>'+money(sum(db.expenses.filter(function(x){return !x.paid})))+'</b><span>pendiente con proveedores</span></div>';
+  }
+  $('#expKpis').innerHTML=k;
+  var q=($('#qExp').value||'').toLowerCase();
+  var rows=all.filter(function(x){return (adm||dkey(x.date)===today)&&(expF==='all'||x.kind===expF)&&(!q||(x.name+' '+(x.note||'')).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return b.date<a.date?-1:1});
+  $('#expBody').innerHTML=rows.length?rows.map(function(x){
+    return '<tr><td>'+fdt(x.date)+'</td><td><span class="pill '+(x.kind==='proveedor'?'warn':'mute')+'">'+(x.kind==='proveedor'?'Proveedor':'Gasto')+'</span></td><td><b>'+esc(x.name)+'</b>'+(x.note?'<div class="mono">'+esc(x.note)+'</div>':'')+'</td><td>'+esc(x.qty||'—')+'</td><td class="num">'+money(x.total)+'</td><td>'+(x.paid?esc(x.pay):'<span class="pill bad">Por pagar</span>')+'</td><td style="white-space:nowrap">'+(x.paid||x._pu?'':'<button class="btn sm pri" data-act="expPay" data-id="'+x.id+'">Pagar</button> ')+(adm?'<button class="btn sm danger" data-act="expDel" data-id="'+x.id+'">Eliminar</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="7"><div class="empty" style="border:0">'+(adm?'Aún no hay gastos registrados.':'No hay gastos registrados hoy.')+'</div></td></tr>';
+  if(ROLE==='emp')rComprar();
+}
+function expenseForm(){
+  modal('<h3>Registrar gasto</h3><div class="fgrid">'+
+   '<div class="field"><label for="efKind">Tipo</label><select id="efKind"><option value="gasto">Gasto del negocio</option><option value="proveedor">Compra a proveedor</option></select></div>'+
+   '<div class="field"><label for="efTotal">Total a pagar ($)</label><input id="efTotal" type="number" min="0" inputmode="numeric"></div>'+
+   '<div class="field" style="grid-column:1/-1"><label for="efName" id="efNameL">¿En qué se gastó?</label><input id="efName" placeholder="Ej. Gas, transporte, arriendo"></div>'+
+   '<div class="field" id="efQtyBox" hidden style="grid-column:1/-1"><label for="efQty">Cantidad que llegó</label><input id="efQty" placeholder="Ej. 20 kg, 5 cajas"></div>'+
+   '<div class="field" style="grid-column:1/-1"><label for="efPay">Forma de pago</label><select id="efPay">'+opts(EXP_PAYS,'Efectivo')+'</select><div class="hint" id="efHalf" style="margin-top:2px"></div></div>'+
+   '<div class="field" style="grid-column:1/-1"><label for="efNote">Nota</label><input id="efNote" placeholder="Opcional"></div></div>'+
+   '<div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="efSave">Guardar</button></div>');
+  function upd(){
+    var pv=$('#efKind').value==='proveedor';
+    $('#efQtyBox').hidden=!pv;$('#efNameL').textContent=pv?'Proveedor y producto':'¿En qué se gastó?';
+    $('#efName').placeholder=pv?'Ej. Agroinsumos · tomate':'Ej. Gas, transporte, arriendo';
+    var t=+$('#efTotal').value||0;
+    $('#efHalf').textContent=$('#efPay').value.indexOf('Mitad')===0&&t?'Efectivo '+money(t/2)+' · Transferencia '+money(t/2):'';
+  }
+  ['efKind','efPay'].forEach(function(i){$('#'+i).addEventListener('change',upd)});$('#efTotal').addEventListener('input',upd);
+  $('#efSave').onclick=function(){
+    var name=$('#efName').value.trim(),total=+$('#efTotal').value;
+    if(!name)return toast('Escribe el nombre',true);
+    if(!(total>0))return toast('Escribe el total a pagar',true);
+    var kind=$('#efKind').value,x={id:'g'+uid(),date:new Date().toISOString(),kind:kind,name:name,qty:kind==='proveedor'?$('#efQty').value.trim():'',total:total,note:$('#efNote').value.trim(),by:ROLE};
+    expSettle(x,$('#efPay').value);db.expenses.push(x);
+    save();closeModal();toast('Gasto registrado');render();
+  };
+}
+function expPay(id){
+  var x=db.expenses.filter(function(r){return r.id===id})[0];if(!x)return;
+  modal('<h3>Pagar '+esc(x.name)+'</h3><p style="margin:0 0 10px;color:var(--muted)">Total '+money(x.total)+'</p><div class="field"><label for="epPay">Forma de pago</label><select id="epPay">'+opts(EXP_PAYS.slice(0,4),'Efectivo')+'</select></div><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="epGo">Marcar como pagado</button></div>');
+  $('#epGo').onclick=function(){expSettle(x,$('#epPay').value);save();closeModal();toast('Pago registrado');render()};
+}
+$('#expNew').onclick=expenseForm;
+var eiK='gasto';
+function eiFill(){
+  var pay=$('#eiPay');if(!pay.options.length)pay.innerHTML=opts(EXP_PAYS,'Efectivo');
+  var sel=$('#eiSup'),v=sel.value;
+  sel.innerHTML='<option value="">'+(db.suppliers.length?'Elige un proveedor…':'No hay proveedores registrados')+'</option>'+db.suppliers.map(function(x){return '<option>'+esc(x.name)+'</option>'}).join('');
+  sel.value=v;eiUpd();
+}
+function eiUpd(){
+  var pv=eiK==='proveedor';
+  $('#eiNameBox').hidden=pv;$('#eiSupBox').hidden=!pv;$('#eiQtyBox').hidden=!pv;
+  var t=+$('#eiTotal').value||0;
+  $('#eiHalf').textContent=$('#eiPay').value.indexOf('Mitad')===0&&t?'Efectivo '+money(t/2)+' · Transferencia '+money(t/2):'';
+}
+$('#eiKind').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;eiK=b.dataset.k;$$('#eiKind button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});eiUpd()});
+$('#eiPay').addEventListener('change',eiUpd);$('#eiTotal').addEventListener('input',eiUpd);
+$('#eiSave').onclick=function(){
+  var pv=eiK==='proveedor',name=pv?$('#eiSup').value:$('#eiName').value.trim(),total=+$('#eiTotal').value;
+  if(!name)return toast(pv?'Elige el proveedor':'Escribe en qué se gastó',true);
+  if(!(total>0))return toast('Escribe el total a pagar',true);
+  var x={id:'g'+uid(),date:new Date().toISOString(),kind:eiK,name:name,qty:pv?$('#eiQty').value.trim():'',total:total,note:$('#eiNote').value.trim(),by:ROLE};
+  expSettle(x,$('#eiPay').value);db.expenses.push(x);save();
+  ['eiName','eiQty','eiTotal','eiNote'].forEach(function(i){$('#'+i).value=''});$('#eiSup').value='';$('#eiPay').value='Efectivo';eiUpd();
+  toast('Gasto registrado');
+};
+$('#qExp').oninput=rGastos;
+$('#expFilter').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;expF=b.dataset.f;$$('#expFilter button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rGastos()});
+
+/* ---------- CLIENTES A CRÉDITO ---------- */
+function waNum(t){var n=String(t||'').replace(/\D/g,'');if(n.length===10&&n[0]==='3')n='57'+n;return n}
+function waTo(num,text){var w=window.open('https://wa.me/'+num+'?text='+encodeURIComponent(text),'_blank');if(!w)toast('Tu navegador bloqueó la ventana. Permite ventanas emergentes.',true)}
+function rClientes(){
+  var adm=ROLE==='admin',q=($('#qCust').value||'').toLowerCase();
+  $('#custNew').hidden=!adm;
+  var all=db.customers.map(function(c){return {c:c,b:custBal(c.id)}});
+  var tot=all.reduce(function(a,r){return a+Math.max(0,r.b.debt)},0),deb=all.filter(function(r){return r.b.debt>0.5}).length;
+  $('#custKpis').innerHTML='<div class="kpi"><small>Total por cobrar</small><b>'+money(tot)+'</b><span>lo que te deben todos</span></div><div class="kpi"><small>Clientes con deuda</small><b>'+deb+'</b><span>de '+all.length+' registrados</span></div>';
+  var rows=all.filter(function(r){return !q||r.c.name.toLowerCase().indexOf(q)>=0||String(r.c.tel).indexOf(q)>=0}).sort(function(a,b){return b.b.debt-a.b.debt});
+  $('#custBody').innerHTML=rows.length?rows.map(function(r){var d=r.b.debt;var acts='<button class="btn sm" data-act="custDet" data-id="'+r.c.id+'">Detalle</button> <button class="btn sm pri" data-act="custShare" data-id="'+r.c.id+'">Compartir cuenta</button>';acts+=' <button class="btn sm" data-act="custPay" data-id="'+r.c.id+'">Registrar abono</button>';if(adm)acts+=' <button class="btn sm" data-act="custEdit" data-id="'+r.c.id+'">Editar</button>';return '<tr><td><b>'+esc(r.c.name)+'</b></td><td class="mono">'+esc(r.c.tel||'—')+'</td><td class="num">'+money(r.b.owed)+'</td><td class="num">'+money(r.b.paid)+'</td><td class="num"><span class="pill '+(d>0.5?'bad':'ok')+'">'+money(d)+'</span></td><td style="white-space:nowrap">'+acts+'</td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty" style="border:0">Aún no hay clientes a crédito. Crea uno aquí o desde Vender al elegir «Crédito (fiado)».</div></td></tr>';
+}
+function custDet(id){
+  var c=custById(id),b=custBal(id),ev=[];
+  b.sl.forEach(function(x){ev.push({d:x.date,t:'Venta '+x.num,cg:x.total,ab:0})});
+  b.pa.forEach(function(x){ev.push({d:x.date,t:'Abono ('+x.method.toLowerCase()+')'+(x.note?' · '+x.note:''),cg:0,ab:x.amount})});
+  ev.sort(function(a,z){return a.d<z.d?-1:1});var run=0;
+  var rows=ev.map(function(e){run+=e.cg-e.ab;return '<tr><td>'+fdt(e.d)+'</td><td>'+esc(e.t)+'</td><td class="num">'+(e.cg?money(e.cg):'')+'</td><td class="num">'+(e.ab?money(e.ab):'')+'</td><td class="num">'+money(run)+'</td></tr>'}).join('');
+  var adm=ROLE==='admin';
+  modal('<h3>'+esc(c.name)+'</h3><p style="margin:0 0 10px;color:var(--muted)">'+(c.tel?'Tel. '+esc(c.tel)+' · ':'')+'Debe <b style="color:var(--ink)">'+money(b.debt)+'</b></p><div class="tw"><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="num">Fiado</th><th class="num">Abono</th><th class="num">Saldo</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" style="color:var(--muted);text-align:center">Sin movimientos.</td></tr>')+'</tbody></table></div><div class="foot"><button class="btn pri" id="cdWa"'+(b.debt>0.5?'':' disabled')+'>Compartir cuenta</button><button class="btn" data-act="close">Cerrar</button>'+'<button class="btn" id="cdPay"'+(b.debt>0.5?'':' disabled')+'>Registrar abono</button>'+'</div>',true);
+  $('#cdPay').onclick=function(){custPay(id)};
+  $('#cdWa').onclick=function(){if(ROLE!=='admin'&&ROLE!=='emp')return; cobroImage(id,0)};
+}
+function cobroMsg(c,saldo){return '¡Hola '+c.name+', te escribimos desde la Salsamentaria *Mi Fortuna*. Tu saldo pendiente es de '+money(saldo).replace(/\s/g,' ')+'. ¡Gracias!'}
+function pendingSales(id){
+  var b=custBal(id),P=b.paid,out=[];
+  b.sl.slice().sort(function(a,z){return a.date<z.date?-1:1}).forEach(function(x){
+    if(P>=x.total-0.5)P-=x.total;else{out.push({s:x,pend:x.total-P});P=0}
+  });
+  return out;
+}
+function custPay(id,mode){
+  if(ROLE!=='admin'&&ROLE!=='emp')return toast('No tienes permiso para registrar abonos.',true);
+  var c=custById(id),b=custBal(id),cobro=mode==='cobro';
+  modal('<h3>'+(cobro?'Cobro de ':'Abono de ')+esc(c.name)+'</h3><div class="fgrid"><div class="field"><label for="cpAmt">Abona hoy ($)</label><input id="cpAmt" type="number" min="0" inputmode="numeric" placeholder="0" value="'+(cobro?'':Math.max(0,Math.round(b.debt)))+'"></div><div class="field"><label for="cpMeth">Forma de pago</label><select id="cpMeth"><option>Efectivo</option><option>Nequi</option><option>Transferencia</option><option>Tarjeta</option></select></div>'+
+   '<div class="field" style="grid-column:1/-1"><div class="tot" style="margin:0;padding-top:10px"><div><span>Deuda actual</span><span>'+money(b.debt)+'</span></div><div class="big"><span>Le queda</span><span id="cpLeft"></span></div></div></div>'+
+   '<div class="field" style="grid-column:1/-1"><label for="cpNote">Nota</label><input id="cpNote" placeholder="Opcional"></div>'+
+   '<label style="grid-column:1/-1;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="cpSend" style="width:auto" checked> Generar factura, descargarla y enviarla por WhatsApp automáticamente</label></div>'+
+   '<div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="cpSave">Guardar y enviar</button></div>');
+  function left(){var a=+$('#cpAmt').value||0;$('#cpLeft').textContent=money(Math.max(0,b.debt-a))}
+  $('#cpAmt').addEventListener('input',left);left();
+  $('#cpSave').onclick=function(){
+    var a=+$('#cpAmt').value||0,send=$('#cpSend').checked;
+    if(a<0)return toast('El abono no puede ser negativo',true);
+    if(a>b.debt+0.5)return toast('El abono es mayor que la deuda ('+money(b.debt)+')',true);
+    if(!(a>0)&&!send)return toast('Escribe el abono o marca generar factura',true);
+    if(a>0)db.payments.push({id:uid(),custId:id,date:new Date().toISOString(),amount:a,method:$('#cpMeth').value,note:$('#cpNote').value.trim(),by:ROLE});
+    save();closeModal();render();
+    if(send)cobroImage(id,a);else toast('Abono registrado');
+  };
+}
+function drawCobro(ctx,W,c,before,abono,after,pl,dry){
+  var pad=32,y=0,ink='#1e1c1a',mut='#6a655e',acc='#c4301c',ok='#2c7a4b',line='#e2dfd8',F='system-ui,-apple-system,"Segoe UI",sans-serif';
+  var fit=function(t,mw){t=String(t);if(ctx.measureText(t).width<=mw)return t;while(t.length>1&&ctx.measureText(t+'…').width>mw)t=t.slice(0,-1);return t+'…'};
+  var T=function(txt,x,yy,font,col,al){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.fillText(txt,x,yy)};
+  if(!dry){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,4000)}
+  ctx.fillStyle=acc;if(!dry)ctx.fillRect(0,0,W,92);
+  T(db.settings.biz||'Mi negocio',pad,42,'700 26px '+F,'#fff');
+  T('Estado de cuenta · '+fdate(Date.now()),pad,70,'500 15px '+F,'#fff');
+  y=92+34;
+  T('CLIENTE',pad,y,'600 12px '+F,mut);y+=24;
+  T(c.name,pad,y,'700 22px '+F,ink);y+=22;
+  if(c.tel){T('Tel. '+c.tel,pad,y,'400 14px '+F,mut);y+=22}
+  y+=10;if(!dry){ctx.fillStyle=line;ctx.fillRect(pad,y,W-2*pad,1)}y+=28;
+  T('LO QUE DEBE',pad,y,'600 12px '+F,mut);y+=12;
+  pl.forEach(function(r){
+    y+=26;
+    T(r.s.num+' · '+fdate(r.s.date),pad,y,'700 16px '+F,ink);
+    T(money(r.s.total),W-pad,y,'700 16px '+F,ink,'right');
+    r.s.items.forEach(function(i){
+      y+=24;ctx.font='400 14px '+F;
+      T(fit(qf(i.qty)+' × '+i.name,W-2*pad-120),pad+10,y,'400 14px '+F,mut);
+      T(money(i.qty*i.price),W-pad,y,'400 14px '+F,mut,'right');
+    });
+    if(r.pend<r.s.total-0.5){y+=24;T('Pendiente de esta factura',pad+10,y,'600 14px '+F,acc);T(money(r.pend),W-pad,y,'600 14px '+F,acc,'right')}
+    y+=14;if(!dry){ctx.fillStyle=line;ctx.fillRect(pad,y,W-2*pad,1)}
+  });
+  if(!pl.length){y+=30;T('Sin facturas pendientes',pad,y,'400 15px '+F,mut);y+=10}
+  y+=34;
+  T('Deuda total',pad,y,'500 16px '+F,ink);T(money(before),W-pad,y,'500 16px '+F,ink,'right');
+  if(abono>0){y+=30;T('Abono',pad,y,'500 16px '+F,ok);T('− '+money(abono),W-pad,y,'600 16px '+F,ok,'right')}
+  y+=22;if(!dry){ctx.fillStyle=ink;ctx.fillRect(pad,y,W-2*pad,2)}y+=40;
+  T('Saldo pendiente',pad,y,'700 20px '+F,ink);T(money(after),W-pad,y,'700 28px '+F,acc,'right');
+  y+=44;
+  T((db.settings.tel?'Tel. '+db.settings.tel+' · ':'')+'Gracias por tu pago.',pad,y,'400 13px '+F,mut);
+  return y+pad;
+}
+function cobroImage(id,abono){
+  var c=custById(id),after=custBal(id).debt,before=after+abono,pl=pendingSales(id),W=720,sc=2;
+  var cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+  var H=drawCobro(ctx,W,c,before,abono,after,pl,true);
+  cv.width=W*sc;cv.height=H*sc;ctx=cv.getContext('2d');ctx.scale(sc,sc);
+  drawCobro(ctx,W,c,before,abono,after,pl,false);
+  cv.toBlob(function(blob){
+    if(!blob)return toast('No se pudo generar la imagen',true);
+    var url=URL.createObjectURL(blob),fname='Saldo-'+c.name.replace(/[^\w]+/g,'-')+'-'+dkey(Date.now())+'.png';
+    modal('<h3>Factura de '+esc(c.name)+'</h3><img src="'+url+'" alt="Factura de saldo pendiente" style="width:100%;border:1px solid var(--line);border-radius:8px"><p class="hint">Mensaje: '+esc(cobroMsg(c,after))+'</p><div class="foot"><button class="btn" data-act="close">Cerrar</button><button class="btn" id="cbDl">Descargar imagen</button><button class="btn pri" id="cbSend">Enviar por WhatsApp</button></div>',true);
+    var dl=function(){var a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove()};
+    $('#cbDl').onclick=dl;
+    var MSG=cobroMsg(c,after);
+    var send=function(){
+      var file=null;try{file=new File([blob],fname,{type:'image/png'})}catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],text:MSG}).catch(function(e){if(e&&e.name!=='AbortError')toast('No se pudo compartir la imagen.',true)});
+        return;
+      }
+      var num=waNum(c.tel);
+      if(!num)return toast('Este cliente no tiene teléfono registrado. Agrégalo en Editar.',true);
+      var done=function(ok){
+        waTo(num,MSG);
+        if(ok)toast('Chat del cliente abierto. Pega la imagen (Ctrl+V) y envía.');
+        else{dl();toast('No se pudo copiar; se descargó la imagen para que la adjuntes.',true)}
+      };
+      try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+    };
+    $('#cbSend').onclick=send;
+    /* automático: envía la imagen con el mensaje, sin descargar */
+    setTimeout(send,300);
+  },'image/png');
+}
+$('#qCust').oninput=rClientes;
+$('#custNew').onclick=function(){customerForm(null)};
+
+/* ---------- CIERRE DE CAJA ---------- */
+var PAYS=['Efectivo','Transferencia','Tarjeta','Crédito (fiado)'];
+function lastClose(){var c=db.closures||[];return c.length?c[c.length-1].date:''}
+function cierreData(){
+  var lc=lastClose(),S=db.sales.filter(function(x){return x.status!=='anulada'&&(!lc||x.date>lc)});
+  var by={};PAYS.forEach(function(k){by[k]={n:0,t:0}});
+  S.forEach(function(x){var k=by[x.pay]?x.pay:'Efectivo';by[k].n++;by[k].t+=x.total});
+  var P=db.payments.filter(function(x){return !lc||x.date>lc});
+  var E=db.expenses.concat(db.purchases.filter(function(x){return x.status!=='anulada'})).filter(function(x){return x.paid&&x.payDate&&(!lc||x.payDate>lc)});
+  return {S:S,by:by,total:S.reduce(function(a,x){return a+x.total},0),lc:lc,exEf:E.reduce(function(a,x){return a+(x.payEf||0)},0),ab:P.reduce(function(a,x){return a+x.amount},0),abEf:P.filter(function(x){return x.method==='Efectivo'}).reduce(function(a,x){return a+x.amount},0)};
+}
+function cierreCalc(){
+  var d=cierreData(),base=+$('#cBase').value||0,cnt=$('#cCount').value,exp=base+d.by['Efectivo'].t+d.abEf-d.exEf;
+  return {d:d,base:base,exp:exp,counted:cnt===''?null:+cnt,diff:cnt===''?null:+cnt-exp};
+}
+function rCierreTot(){
+  var c=cierreCalc(),dh='';
+  if(c.diff!==null){var k=Math.abs(c.diff)<1?'ok':(c.diff<0?'bad':'warn');dh='<div class="big"><span>Diferencia</span><span class="diff" style="color:var(--'+k+')">'+money(c.diff)+'</span></div><div style="color:var(--muted);font-size:12px">'+(Math.abs(c.diff)<1?'La caja cuadra.':c.diff<0?'Faltante en caja.':'Sobrante en caja.')+'</div>'}
+  $('#cierreTot').innerHTML='<div><span>Base inicial</span><span>'+money(c.base)+'</span></div><div><span>Ventas en efectivo</span><span>'+money(c.d.by['Efectivo'].t)+'</span></div>'+(c.d.abEf?'<div><span>Abonos de crédito en efectivo</span><span>'+money(c.d.abEf)+'</span></div>':'')+(c.d.exEf?'<div><span>Gastos y compras pagados en efectivo</span><span>−'+money(c.d.exEf)+'</span></div>':'')+'<div class="big"><span>Efectivo esperado</span><span>'+money(c.exp)+'</span></div>'+dh;
+}
+function rCierre(){
+  var d=cierreData();
+  $('#cierrePeriodo').textContent=d.lc?'Ventas desde el último cierre ('+fdt(d.lc)+')':'Aún no hay cierres: se cuentan todas las ventas registradas';
+  $('#cierreKpis').innerHTML='<div class="kpi"><small>Ventas</small><b>'+money(d.total)+'</b><span>'+d.S.length+' facturas</span></div><div class="kpi"><small>Efectivo</small><b>'+money(d.by['Efectivo'].t)+'</b><span>'+d.by['Efectivo'].n+' facturas</span></div><div class="kpi"><small>Otros medios</small><b>'+money(d.total-d.by['Efectivo'].t)+'</b><span>transferencia, tarjeta y fiado</span></div>';
+  $('#cierrePay').innerHTML=PAYS.map(function(k){return '<li><span>'+esc(k)+' <span class="mono">· '+d.by[k].n+'</span></span><b>'+money(d.by[k].t)+'</b></li>'}).join('');
+  if(d.ab)$('#cierrePay').insertAdjacentHTML('beforeend','<li><span>Abonos de crédito cobrados</span><b>'+money(d.ab)+'</b></li>');
+  $('#cierreSales').innerHTML=d.S.length?d.S.slice().sort(function(a,b){return b.date<a.date?-1:1}).map(function(x){return '<tr data-act="openSale" data-id="'+x.id+'" style="cursor:pointer"><td><b>'+x.num+'</b></td><td>'+fdt(x.date)+'</td><td>'+esc(x.cust||'Consumidor final')+'</td><td>'+esc(x.pay)+'</td><td class="num">'+money(x.total)+'</td></tr>'}).join(''):'<tr><td colspan="5" style="color:var(--muted);text-align:center">Sin ventas en este cierre.</td></tr>';
+  rCierreTot();
+  var H=(db.closures||[]).slice().reverse(),today=dkey(Date.now());
+  if(ROLE!=='admin')H=H.filter(function(c){return dkey(c.date)===today});
+  $('#cierreHistT').textContent=ROLE==='admin'?'Cierres anteriores':'Cierres de hoy';
+  $('#cierreHist').innerHTML=H.length?H.slice(0,ROLE==='admin'?30:10).map(function(c){var k=Math.abs(c.diff)<1?'ok':(c.diff<0?'bad':'warn');return '<tr><td>'+fdt(c.date)+'</td><td>'+(c.by==='admin'?'Administrador':'Empleado')+'</td><td class="num">'+money(c.total)+'</td><td class="num">'+money(c.exp)+'</td><td class="num">'+money(c.counted)+'</td><td class="num"><span class="pill '+k+'">'+money(c.diff)+'</span></td><td>'+esc(c.note||'')+'</td><td>'+(c.sales?'<button class="btn sm" data-act="closeView" data-id="'+c.id+'">Ver ventas</button>':'—')+'</td></tr>'}).join(''):'<tr><td colspan="8" style="color:var(--muted);text-align:center">Sin cierres registrados.</td></tr>';
+}
+function closeCsv(cl){
+  var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+  var L=[['Cierre de caja',fdt(cl.date)].map(q).join(';'),['N.º','Fecha','Cliente','Pago','Productos','Total'].map(q).join(';')];
+  (cl.sales||[]).forEach(function(x){L.push([x.num,fdt(x.date),x.cust,x.pay,x.items,Math.round(x.total)].map(q).join(';'))});
+  L.push('');L.push(['','','','','Total ventas',Math.round(cl.total)].map(q).join(';'));
+  L.push(['','','','','Efectivo contado',Math.round(cl.counted)].map(q).join(';'));
+  L.push(['','','','','Diferencia',Math.round(cl.diff)].map(q).join(';'));
+  return '\ufeff'+L.join('\r\n');
+}
+function closeTxt(cl){
+  return 'Cierre de caja · '+(db.settings.biz||'')+' · '+fdt(cl.date)+'\n'+(cl.sales||[]).map(function(x){return x.num+' · '+fdt(x.date)+' · '+x.cust+' · '+x.pay+' · '+money(x.total)}).join('\n')+'\nTotal ventas: '+money(cl.total)+'\nEfectivo contado: '+money(cl.counted)+' · Diferencia: '+money(cl.diff);
+}
+function closeDownload(cl){
+  try{
+    var b=new Blob([closeCsv(cl)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='Cierre-de-caja-'+dkey(cl.date)+'.csv';document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+  }catch(e){toast('No se pudo descargar. Usa «Copiar texto».',true)}
+}
+function closeView(cl,auto){
+  var rows=(cl.sales||[]).map(function(x){return '<tr><td><b>'+esc(x.num)+'</b></td><td>'+fdt(x.date)+'</td><td>'+esc(x.cust)+'</td><td>'+esc(x.pay)+'</td><td class="num">'+money(x.total)+'</td></tr>'}).join('')||'<tr><td colspan="5" style="color:var(--muted);text-align:center">No hubo ventas en este cierre.</td></tr>';
+  modal('<h3>'+(auto?'Caja cerrada':'Cierre del '+fdt(cl.date))+'</h3><p style="margin:0 0 10px;color:var(--muted)">'+(auto?'Se generó la copia de las ventas de este cierre. ':'')+'Ventas '+money(cl.total)+' · Contado '+money(cl.counted)+' · Diferencia '+money(cl.diff)+'</p><div class="tw"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Pago</th><th class="num">Total</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="foot"><button class="btn" id="ccCopy">Copiar texto</button><button class="btn" id="ccDl">Descargar copia</button><button class="btn pri" data-act="close">Listo</button></div>',true);
+  $('#ccCopy').onclick=function(){copyText(closeTxt(cl))};$('#ccDl').onclick=function(){closeDownload(cl)};
+  if(auto)closeDownload(cl);
+}
+$('#cBase').addEventListener('input',rCierreTot);$('#cCount').addEventListener('input',rCierreTot);
+$('#cierreGo').onclick=function(){
+  var c=cierreCalc();
+  if(c.counted===null||c.counted<0)return toast('Escribe el efectivo contado',true);
+  (function(){
+    db.closures.push({id:uid(),date:new Date().toISOString(),by:ROLE,base:c.base,total:c.d.total,n:c.d.S.length,byPay:c.d.by,abonos:c.d.ab,gastos:c.d.exEf,exp:c.exp,counted:c.counted,diff:c.diff,note:$('#cNote').value.trim(),
+      sales:c.d.S.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(x){return {num:x.num,date:x.date,cust:x.cust||'Consumidor final',pay:x.pay,total:x.total,items:x.items.map(function(i){return i.name+' x'+qf(i.qty)}).join(', ')}})});
+    var cl=db.closures[db.closures.length-1];
+    save();$('#cCount').value='';$('#cNote').value='';$('#cBase').value=0;rCierre();
+    closeView(cl,true);
+  })();
+};
+
+/* ---------- NAV (icons, bottom bar) ---------- */
+var ICON={
+ inicio:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ vender:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12h11.2L21 7H6"/>',
+ comprar:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+ inventario:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>',
+ productos:'<path d="M20 12l-8 8-9-9V3h8l9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+ facturas:'<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M9 13h7M9 17h7"/>',
+ ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ cierre:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+ clientes:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a4.2 4.2 0 0 1 4 4.1V20"/>',
+ gastos:'<path d="M4 3h16v18l-3-2-2.5 2L12 19l-2.5 2L7 19l-3 2z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+ proveedores:'<path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
+};
+var LABEL={inicio:'Inicio',vender:'Vender',comprar:'Comprar',inventario:'Inventario',productos:'Productos',facturas:'Facturas',clientes:'Clientes',gastos:'Gastos',proveedores:'Proveedores',ajustes:'Ajustes',cierre:'Cierre de caja'};
+var MAIN={admin:['inicio','vender','comprar','inventario'],emp:['vender','inventario','productos','facturas','gastos','cierre']};
+function lab(t){return ROLE==='emp'&&t==='facturas'?'Historial':LABEL[t]}
+function ic(n,sz){sz=sz||20;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
+function moreTabs(){var al=ALLOWED[ROLE]||[],m=MAIN[ROLE]||[];return al.filter(function(t){return m.indexOf(t)<0})}
+function buildBnav(){
+  if(!ROLE){$('#bnav').innerHTML='';return}
+  var h=MAIN[ROLE].map(function(t){return '<button data-tab="'+t+'">'+ic(t,22)+'<span>'+(t==='cierre'?'Cierre':lab(t))+'</span></button>'}).join('');
+  if(moreTabs().length)h+='<button id="bMore">'+ic('more',22)+'<span>Más</span></button>';
+  $('#bnav').innerHTML=h;markB();
+}
+function markB(){
+  var mt=moreTabs();
+  $$('#bnav button').forEach(function(b){
+    var on=b.dataset.tab?b.dataset.tab===cur:(b.id==='bMore'&&mt.indexOf(cur)>=0);
+    if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+}
+$$('#nav button').forEach(function(b){b.insertAdjacentHTML('afterbegin',ic(b.dataset.tab,18))});
+$('#bnav').addEventListener('click',function(e){
+  if(!e.target.closest('#bMore'))return;
+  modal('<h3>Más opciones</h3><div class="morelist">'+moreTabs().map(function(t){return '<button data-tab="'+t+'"'+(t===cur?' aria-current="page"':'')+'>'+ic(t,26)+'<span>'+lab(t)+'</span></button>'}).join('')+'</div><div class="foot"><button class="btn" data-act="close">Cerrar</button></div>');
+});
+
+/* ---------- CUENTAS Y SESIONES ---------- */
+function setRole(r,account){
+  ROLE=r;CURRENT_ACCOUNT=account||null;try{sessionStorage.setItem('salsasRole',r);sessionStorage.setItem('salsasAccount',CURRENT_ACCOUNT?CURRENT_ACCOUNT.id:'')}catch(e){}
+  $('#login').hidden=true;$('#userCodeIn').value='';$('#userNameIn').value='';
+  var al=ALLOWED[r];buildBnav();
+  $$('#nav button').forEach(function(b){b.hidden=al.indexOf(b.dataset.tab)<0;if(!b.hidden)b.innerHTML=ic(b.dataset.tab,18)+lab(b.dataset.tab)});
+  $('#roleTag').textContent=(CURRENT_ACCOUNT?CURRENT_ACCOUNT.name+' · ':'')+(r==='admin'?'Administrador':'Empleado');
+  var h=location.hash.slice(1);go(al.indexOf(h)>=0?h:al[0]);
+}
+var CURRENT_ACCOUNT=null;
+function showLogin(){ROLE=null;CURRENT_ACCOUNT=null;try{sessionStorage.removeItem('salsasRole');sessionStorage.removeItem('salsasAccount')}catch(e){}
+  $('#loginBrand').textContent=db.settings.biz||'Salsería';$('#loginErr').hidden=true;$('#login').hidden=false;
+  $('#roleTag').textContent='';buildBnav();$$('#nav button').forEach(function(b){b.hidden=true});$('#userNameIn').focus();
+}
+function tryLogin(){var name=$('#userNameIn').value.trim().toLowerCase(),code=$('#userCodeIn').value.trim();var a=(db.accounts||[]).filter(function(x){return x.active!==false&&x.name.trim().toLowerCase()===name&&String(x.code)===code})[0];if(a){setRole(a.role,a)}else{$('#loginErr').hidden=false;$('#userCodeIn').select()}}
+$('#loginGo').onclick=tryLogin;
+$('#userCodeIn').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
+$('#userNameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('#userCodeIn').focus()});
+$('#logout').onclick=function(){sale.cart=[];buy.cart=[];showLogin()};
+function renderAccounts(){var a=db.accounts||[];$('#accountsList').innerHTML=a.map(function(x){return '<div class="row spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>'+esc(x.name)+'</b><div class="hint" style="margin:0">'+(x.role==='admin'?'Administrador':'Empleado')+' · '+(x.active===false?'Desactivada':'Activa')+'</div></div><div class="row"><button class="btn sm" data-act="accountEdit" data-id="'+esc(x.id)+'">Editar</button><button class="btn sm danger" data-act="accountDelete" data-id="'+esc(x.id)+'">Eliminar</button></div></div>'}).join('')||'<p class="hint">No hay cuentas registradas.</p>'}
+function accountForm(a){if(ROLE!=='admin')return toast('Solo un administrador puede gestionar cuentas.',true);var x=a||{name:'',code:'',role:'emp',active:true};modal('<h3>'+(a?'Editar cuenta':'Crear cuenta')+'</h3><div class="field"><label>Nombre</label><input id="accName" value="'+esc(x.name)+'" placeholder="Ej. Juan"></div><div class="field" style="margin-top:10px"><label>Código de acceso</label><input id="accCode" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="'+esc(x.code)+'" placeholder="Ej. 2580"></div><div class="field" style="margin-top:10px"><label>Tipo de cuenta</label><select id="accRole"><option value="emp" '+(x.role==='emp'?'selected':'')+'>Empleado</option><option value="admin" '+(x.role==='admin'?'selected':'')+'>Administrador</option></select></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="accActive" style="width:auto" '+(x.active!==false?'checked':'')+'> Cuenta activa</label><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" id="accSave">Guardar cuenta</button></div>');$('#accSave').onclick=function(){var name=$('#accName').value.trim(),code=$('#accCode').value.trim(),role=$('#accRole').value;if(!name||!code)return toast('Escribe un nombre y un código.',true);if(!/^[0-9]+$/.test(code))return toast('El código debe contener solo números.',true);var dup=(db.accounts||[]).some(function(z){return z.id!==x.id&&z.name.toLowerCase()===name.toLowerCase()});if(dup)return toast('Ya existe una cuenta con ese nombre.',true);if(a&&a.role==='admin'&&(role!=='admin'||!$('#accActive').checked)&&(db.accounts||[]).filter(function(z){return z.role==='admin'&&z.active!==false}).length<=1)return toast('Debe quedar al menos un administrador activo.',true);if(a){a.name=name;a.code=code;a.role=role;a.active=$('#accActive').checked}else{db.accounts.push({id:'u'+uid(),name:name,code:code,role:role,active:$('#accActive').checked})}save();closeModal();renderAccounts();toast('Cuenta guardada')};}
+$('#accountNew').onclick=function(){accountForm(null)};
+
+
+/* ---------- boot ---------- */
+db=load();if(!db){seed();migrate(db);save()}
+reconnectDrawer();
+var r0=null,a0=null;try{r0=sessionStorage.getItem('salsasRole');a0=sessionStorage.getItem('salsasAccount')}catch(e){}
+var ac0=(db.accounts||[]).filter(function(a){return a.id===a0&&a.active!==false&&a.role===r0})[0];
+if(ac0&&r0&&ALLOWED[r0])setRole(r0,ac0);else showLogin();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(err){ console.warn('No se pudo registrar la aplicación:', err); }); });
+}
+</script>
+</body></html>
